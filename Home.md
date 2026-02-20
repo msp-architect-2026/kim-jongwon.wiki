@@ -9,10 +9,10 @@ Kubernetes Job 기반 비동기 아키텍처 + GitOps로 모더니제이션한 �
 
 ```mermaid
 flowchart TB
-  A[Legacy Sync Engine<br/>(immutable)] -->|Containerize| B[Docker Image<br/>(git SHA tag)]
-  B --> C[Kubernetes Job<br/>(1 backtest = 1 job)]
-  C --> D[Async Orchestration<br/>(run_id tracking)]
-  D --> E[GitOps Deployment<br/>(Argo CD)]
+    A["Legacy Sync Engine<br/>(immutable)"] -->|Containerize| B["Docker Image<br/>(git SHA tag)"]
+    B --> C["Kubernetes Job<br/>(1 backtest = 1 job)"]
+    C --> D["Async Orchestration<br/>(run_id tracking)"]
+    D --> E["GitOps Deployment<br/>(Argo CD)"]
 ```
 
 ---
