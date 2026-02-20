@@ -10,13 +10,22 @@
 
 ## Endpoints
 
+### Public
+
 | Method | Path | Description |
 |--------|------|------------|
-| GET | / | Dashboard |
-| POST | /run_backtest | Backtest 실행 |
-| GET | /status/<run_id> | 실행 상태 조회 |
-| GET | /health | Health Check |
+| GET | / | Dashboard UI |
+| POST | /run_backtest | Submit backtest |
+| GET | /status/<run_id> | Poll run status |
+| GET | /health | Health check |
 
+### (Optional) Strategy Management
+
+| Method | Path | Description |
+|--------|------|------------|
+| GET | /api/strategies | List presets |
+| POST | /api/strategies | Create preset |
+| DELETE | /api/strategies/<id> | Delete preset |
 ---
 
 ## Run Backtest
