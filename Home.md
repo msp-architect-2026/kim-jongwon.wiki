@@ -7,13 +7,13 @@ Kubernetes Job 기반 비동기 아키텍처 + GitOps로 모더니제이션한 �
 
 ## 🧠 Core Modernization Strategy
 
-Legacy Sync Engine  
-↓ (Containerize)  
-Kubernetes Job (Isolated Execution)  
-↓  
-Async Orchestration (run_id 기반 추적)  
-↓  
-GitOps Deployment (Argo CD)
+```mermaid
+flowchart TB
+  A[Legacy Sync Engine<br/>(immutable)] -->|Containerize| B[Docker Image<br/>(git SHA tag)]
+  B --> C[Kubernetes Job<br/>(1 backtest = 1 job)]
+  C --> D[Async Orchestration<br/>(run_id tracking)]
+  D --> E[GitOps Deployment<br/>(Argo CD)]
+```
 
 ---
 
@@ -41,7 +41,7 @@ GitOps Deployment (Argo CD)
 - [[ERD-Data Model]]
 - [[Infra Architecture]]
 - [[App Architecture]]
-- [[CI/CD & GitOps]]
+- [[CI_CD_GitOps]]
 - [[Runbook-Troubleshooting]]
 - [[ADR-Design Decisions]]
 

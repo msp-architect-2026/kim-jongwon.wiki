@@ -15,7 +15,7 @@
 - [[App Architecture]]
 
 ### Delivery
-- [[CI/CD & GitOps]]
+- [[CI_CD_GitOps]]
 
 ### Operations
 - [[Runbook-Troubleshooting]]
