@@ -7,6 +7,7 @@ Kubernetes Job 기반 비동기 아키텍처 + GitOps로 모더니제이션한 �
 
 ## 🧠 Core Modernization Strategy
 
+
 ```mermaid
 flowchart TB
     %% Nodes
@@ -27,12 +28,6 @@ flowchart TB
     classDef emphasis fill:#ffffff,stroke:#111827,stroke-width:2px,color:#111827
     class A,B,D,E core
     class C emphasis
-
-    %% Link styling
-    linkStyle 0 stroke:#111827,stroke-width:2px
-    linkStyle 1 stroke:#111827,stroke-width:2px
-    linkStyle 2 stroke:#111827,stroke-width:2px
-    linkStyle 3 stroke:#111827,stroke-width:2px
 ```
 
 ---
