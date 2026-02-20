@@ -3,19 +3,22 @@
 ### Overview
 - [[Home]]
 
-### UI / Product
-- [[UI - 화면구성]]
+### Product
+- [[UI-화면구성]]
 
-### API / Data
-- [[API - Endpoints & Schemas]]
-- [[ERD - Data Model]]
+### API & Data
+- [[API-Endpoints & Schemas]]
+- [[ERD-Data Model]]
 
 ### Architecture
 - [[Infra Architecture]]
 - [[App Architecture]]
 
-### Delivery / Operations (Recommended)
+### Delivery
 - [[CI/CD & GitOps]]
-- [[Runbook - Troubleshooting]]
-- [[Observability]]
-- [[ADR - Design Decisions]]
+
+### Operations
+- [[Runbook-Troubleshooting]]
+
+### Decisions
+- [[ADR-Design Decisions]]
