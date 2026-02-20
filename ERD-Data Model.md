@@ -1,7 +1,20 @@
 # ERD - Data Model
 
-![ERD Model](images/08_erd_model.png)
-
+```mermaid
+erDiagram
+    BACKTEST_RESULTS {
+        UUID run_id PK "Execution Trace ID"
+        ENUM status "PENDING/RUNNING/SUCCEEDED/FAILED"
+        JSON params_json "Execution parameters"
+        JSON metrics_json "Result metrics"
+        JSON equity_curve_json "Equity curve series"
+        JSON trades_json "Trades list"
+        DATETIME created_at "Created at (UTC)"
+        DATETIME started_at "Started at (UTC)"
+        DATETIME completed_at "Completed at (UTC)"
+        TEXT error_message "Error message when FAILED"
+    }
+```
 ---
 
 ## Core Table: backtest_results
