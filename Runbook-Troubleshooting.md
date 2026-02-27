@@ -234,7 +234,7 @@ spec:
 ## 운영 원칙
 
 - 수동 재시작보다 **원인 분석 우선**
-- 모든 로그 추적은 **stdout/stderr 기반** (파일 로그 없음, Rule 8)
+- 모든 로그 추적은 **stdout/stderr 기반** (파일 로그 없음, [[Rulebook]] Rule 8)
 - 인프라 변경은 **Git 기반** (수동 kubectl apply 지양, GitOps 경로 사용)
 - 롤백은 git revert → Argo CD sync → [[CI_CD_GitOps]] 참조
 

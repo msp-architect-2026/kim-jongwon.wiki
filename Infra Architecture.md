@@ -60,7 +60,7 @@
 ### 2.4 Observability Layer
 * **구성 요소:** Structured Logs (stdout/stderr)
 * **설계 원칙:**
-  - 모든 로그 라인에 `[run_id=<RUN_ID>]` 포함 (Rule 8)
+  - 모든 로그 라인에 `[run_id=<RUN_ID>]` 포함 ([[Rulebook]] Rule 8)
   - **파일 로깅 금지** — K8s 표준 로그 수집(kubectl logs) 활용
   - 아키텍처 단순성을 위해 무거운 Sidecar 패턴 대신 표준 출력 로그 스트리밍 활용
   - Prometheus/Grafana는 Phase 5 optional (마감 필수 요건 아님)
@@ -116,7 +116,7 @@ flowchart LR
 - `k8s/` 디렉터리가 클러스터 상태의 단일 진실 공급원.
 - **Argo CD**가 main 브랜치를 감시하며 drift 발생 시 자동 복구 (auto-sync + self-heal).
 - 운영자의 수동 `kubectl apply`는 일상 운영에서 사용하지 않는다 (GitOps 경로만 사용).
-- 이미지 태그는 Git SHA 기반의 **Immutable(불변) 전략** 사용 (Rule 10).
+- 이미지 태그는 Git SHA 기반의 **Immutable(불변) 전략** 사용 ([[Rulebook]] Rule 10).
 - 롤백은 git revert → main 반영 → Argo CD 자동 sync로 수행.
 
 > CI/CD 파이프라인 상세 → [[CI_CD_GitOps]]

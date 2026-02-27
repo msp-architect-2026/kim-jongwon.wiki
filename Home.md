@@ -39,7 +39,8 @@ Kubernetes Job 기반 비동기 아키텍처 + GitOps로 모더니제이션한 �
 
 | 문서 | 내용 |
 |---|---|
-| [[Design Principles]] | 아키텍처 헌법 — 8가지 비타협 원칙 |
+| [[Rulebook]] | 프로젝트 비타협 규칙 10가지 공개 요약 |
+| [[Design Principles]] | 아키텍처 원칙 — 규칙을 8가지 원칙으로 재구성 |
 | [[Execution Lifecycle]] | 실행 상태 머신, K8s Job 규격, 생명주기 정책 |
 | [[Reproducibility]] | 재현성 식별자, 데이터 공급 전략, 저장 경계 |
 

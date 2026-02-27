@@ -18,8 +18,8 @@ Wiki 전반에서 사용되는 핵심 용어 정의.
 | 용어 | 의미 | 사용 위치 | 비고 |
 |---|---|---|---|
 | `data_hash` | 입력 OHLCV CSV 내용의 SHA-256 해시. Worker가 **엔진 실행 전에** 계산. | DB column (`backtest_results`) | 동일 데이터 = 동일 해시 |
-| `image_tag` | Docker 이미지 태그 (`:<git-sha-short>`). 런타임 환경 식별자. | DB column, K8s manifest | Rule 10 — immutable |
-| `engine_version` | 엔진 코드 버전. engine.py가 불변(Rule 1)이므로 `image_tag`와 동일. | 개념적 — 별도 DB 컬럼 아님 | `image_tag` 컬럼으로 통합 |
+| `image_tag` | Docker 이미지 태그 (`:<git-sha-short>`). 런타임 환경 식별자. | DB column, K8s manifest | [[Rulebook]] Rule 10 — immutable |
+| `engine_version` | 엔진 코드 버전. engine.py가 불변([[Rulebook]] Rule 1)이므로 `image_tag`와 동일. | 개념적 — 별도 DB 컬럼 아님 | `image_tag` 컬럼으로 통합 |
 | Canonical data | 다른 데이터로부터 유도할 수 없는 원본 데이터. DB에 **반드시** 저장. | `equity_curve_json`, `trades_json`, `metrics_json` | MUST persist |
 | Derived data | canonical data로부터 Adapter에서 재계산 가능한 데이터. DB에 **저장 금지**. | `drawdown_curve`, `portfolio_orders_base64` 등 | MUST NOT persist |
 
@@ -45,7 +45,7 @@ Wiki 전반에서 사용되는 핵심 용어 정의.
 
 | 용어 | 의미 | 사용 위치 | 비고 |
 |---|---|---|---|
-| Adapter Layer | 엔진 출력 → 파생 데이터 생성 계층. 엔진 코드 수정 없이 UI 지표/차트 제공. | `adapters/adapter.py` | Rule 1 준수 |
+| Adapter Layer | 엔진 출력 → 파생 데이터 생성 계층. 엔진 코드 수정 없이 UI 지표/차트 제공. | `adapters/adapter.py` | [[Rulebook]] Rule 1 준수 |
 | Strategy Preset | 사용자가 저장한 UI 파라미터 조합. 거래 로직을 정의하지 **않는다**. | `models.py` (ORM) | Rule과 혼동 주의 |
 | Rule | 거래 로직 구현 (`rules/`). Immutable core의 일부. | `rules/technical_rules.py` 등 | Strategy Preset과 구분 |
 | JobLauncher | Web이 백테스트를 실행하는 추상화. Local 모드(subprocess) / K8s 모드(BatchV1Api). | `app.py` | `JOB_LAUNCHER_MODE` 환경변수로 전환 |

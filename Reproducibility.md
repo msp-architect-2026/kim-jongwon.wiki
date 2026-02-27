@@ -22,7 +22,7 @@
 **Invariants:**
 - `rule_type` + `params`는 **수신한 그대로 저장** (후처리 정규화 금지)
 - `data_hash`는 Worker가 **엔진 실행 전에** 계산하여 결과와 함께 저장
-- `engine.py`는 불변(Rule 1)이므로 `engine_version` = `image_tag`로 충분
+- `engine.py`는 불변([[Rulebook]] Rule 1)이므로 `engine_version` = `image_tag`로 충분
 
 ---
 
@@ -35,7 +35,7 @@
 | **`.dockerignore`** | `data/`를 제외하지 않음 (이미지에 포함되어야 함) |
 
 **Why:**
-- 이미지 태그가 불변(Rule 10)이므로, 동일 태그 = 동일 데이터 = 재현성 보장
+- 이미지 태그가 불변([[Rulebook]] Rule 10)이므로, 동일 태그 = 동일 데이터 = 재현성 보장
 - 외부 데이터 소스(S3, NFS 등)에 대한 네트워크 의존성 제거
 - MVP 수준의 데이터셋 크기에서는 이미지 크기 증가가 무시 가능
 
@@ -95,7 +95,7 @@ Canonical data — 다른 데이터로부터 유도할 수 없는 원본 데이�
 **Rationale:**
 Canonical data(equity_curve, trades)와 summary metrics만 저장하면,
 모든 파생 시각화와 곡선을 결정론적으로 재생성할 수 있다.
-이는 Adapter 패턴(Rule 1)과 일관된다.
+이는 Adapter 패턴([[Rulebook]] Rule 1)과 일관된다.
 
 > 전체 ERD → [[ERD-Data Model]]
 > Adapter Layer 설명 → [[App Architecture]]
