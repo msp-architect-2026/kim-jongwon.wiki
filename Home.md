@@ -1,29 +1,71 @@
 # Stock Backtesting Platform Wiki
 
-이 Wiki는 **레거시 동기식 백테스트 엔진을 수정하지 않고**,  
-Kubernetes Job 기반 비동기 아키텍처 + GitOps로 모더니제이션한 설계를 정리한 문서입니다.
+레거시 동기식 백테스트 엔진을 **한 줄도 수정하지 않고**,
+Kubernetes Job 기반 비동기 아키텍처 + GitOps로 모더니제이션한 설계 문서.
 
 ---
 
-## 🧠 Core Modernization Strategy
+## Project Status
 
+| Phase | 내용 | Status |
+|---|---|---|
+| Phase 1 | Containerization & Local Parity | ✅ Completed |
+| Phase 2 | Kubernetes Runtime + Data Layer | ✅ Completed |
+| Phase 3 | Web → K8s Job Orchestration | ✅ Completed |
+| Phase 4 | Automation & GitOps (CI/CD) | 🚧 In Progress |
+| Phase 5 | Observability Verification & Demo | 📋 Planned |
+| Phase 6 | Documentation & Retrospective | 📋 Planned |
+
+---
+
+## Non-Goals (Scope)
+
+이 프로젝트가 **의도적으로 다루지 않는** 영역. 각 항목에는 근거가 있다.
+
+- 실시간 트레이딩 시스템이 아님 — 과거 데이터 기반 시뮬레이션만 수행
+- 멀티 테넌트 인증/인가(AuthN/AuthZ) 미구현 — 단일 사용자 포트폴리오 프로젝트
+- 대용량 데이터셋 최적화 미수행 — MVP 데이터 규모에서 이미지 내장으로 충분
+- SQLite는 로컬 개발 전용 — Production은 MySQL StatefulSet
+- Prometheus/Grafana는 Phase 5 optional — stdout/stderr 로깅이 마감 필수 요건
+- Helm/Kustomize 미사용 — raw YAML + GitOps로 투명성 확보
+- Candlestick chart / Intraday timeframe — Phase 2+ 선택적 UI feature
+- Alembic 등 마이그레이션 도구 미사용 — additive-only 스키마 정책
+
+> 상세 근거 및 trade-off → [[Scope & Non-Goals]]
+
+---
+
+## Start Here
+
+| 문서 | 내용 |
+|---|---|
+| [[Design Principles]] | 아키텍처 헌법 — 8가지 비타협 원칙 |
+| [[Execution Lifecycle]] | 실행 상태 머신, K8s Job 규격, 생명주기 정책 |
+| [[Reproducibility]] | 재현성 식별자, 데이터 공급 전략, 저장 경계 |
+
+---
+
+## Architecture Overview
+
+![Architecture Overview](images/10_architecture_overview.png)
+
+---
+
+## Core Modernization Strategy
 
 ```mermaid
 flowchart TB
-    %% Nodes
     A["Legacy Sync Engine<br/><span style='font-size:12px'>unchanged & validated</span>"]
     B["Containerized Engine<br/><span style='font-size:12px'>Docker image (immutable)</span>"]
     C["Kubernetes Job<br/><span style='font-size:12px'>1 backtest = 1 isolated execution</span>"]
     D["Async Orchestration<br/><span style='font-size:12px'>run_id + DB tracking</span>"]
     E["Stateless Web + MySQL<br/><span style='font-size:12px'>Source of Truth</span>"]
 
-    %% Flow
     A -- "Wrap (No Code Change)" --> B
     B -- "Submit per run_id" --> C
     C -- "Persist status/results" --> D
     D -- "Serve UI & /status" --> E
 
-    %% Styling
     classDef core fill:#ffffff,stroke:#111827,stroke-width:1px,color:#111827
     classDef emphasis fill:#ffffff,stroke:#111827,stroke-width:2px,color:#111827
     class A,B,D,E core
@@ -32,38 +74,24 @@ flowchart TB
 
 ---
 
-## 🏗️ Architecture Overview
+## Wiki Navigation
 
-![Architecture Overview](images/10_architecture_overview.png)
+### Architecture
+- [[Infra Architecture]] — K8s 토폴로지, 계층 구조, 보안/스케일링
+- [[App Architecture]] — Web↔Worker 책임 경계, JobLauncher, Adapter Layer
 
----
+### Execution & API
+- [[Execution Lifecycle]] — 상태 머신, Job 규격, Failure 분류
+- [[API-Endpoints & Schemas]] — Endpoint 목록, Request/Response 스키마
 
-## 🎯 Design Goals
+### Data
+- [[ERD-Data Model]] — `backtest_results` 테이블 스키마
+- [[Reproducibility]] — 재현성 식별자, 저장 경계 (MUST/SHOULD/MUST NOT)
 
-- 엔진 수정 금지 (Immutable Core)
-- 실행 격리 (1 Backtest = 1 K8s Job)
-- Additive-only API Contract
-- run_id 기반 감사/추적
-- Stateless Web
-- GitOps 기반 선언형 배포
+### Delivery & Ops
+- [[CI_CD_GitOps]] — CI 파이프라인, GitOps 전략, 롤백 절차
+- [[Runbook-Troubleshooting]] — run_id 기반 장애 추적, 시나리오별 대응
 
----
-
-## 📚 Wiki Navigation
-
-- [[UI-화면구성]]
-- [[API-Endpoints & Schemas]]
-- [[ERD-Data Model]]
-- [[Infra Architecture]]
-- [[App Architecture]]
-- [[CI_CD_GitOps]]
-- [[Runbook-Troubleshooting]]
-- [[ADR-Design Decisions]]
-
----
-
-## 📌 Repository Docs
-
-- README.md
-- docs/architecture.md
-- docs/ops-guide.md
+### Product & Decisions
+- [[UI-화면구성]] — 5-tab 대시보드, 데이터 계약
+- [[ADR-Design Decisions]] — 8개 ADR (K8s Job, JSON, Stateless, API, Image Tags, Flask, MySQL, Raw YAML)

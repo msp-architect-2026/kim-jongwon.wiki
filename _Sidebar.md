@@ -1,24 +1,32 @@
-## 📚 Wiki Navigation
+## Wiki Navigation
 
-### Overview
 - [[Home]]
-
-### Product
-- [[UI-화면구성]]
-
-### API & Data
-- [[API-Endpoints & Schemas]]
-- [[ERD-Data Model]]
+- [[Design Principles]]
+- [[Scope & Non-Goals]]
 
 ### Architecture
 - [[Infra Architecture]]
 - [[App Architecture]]
 
-### Delivery
-- [[CI_CD_GitOps]]
+### Execution Model
+- [[Execution Lifecycle]]
+- [[API-Endpoints & Schemas]]
 
-### Operations
+### Data & Reproducibility
+- [[ERD-Data Model]]
+- [[Reproducibility]]
+
+### Delivery & Operations
+- [[CI_CD_GitOps]]
+- [[Security Model]]
 - [[Runbook-Troubleshooting]]
 
-### Decisions
+### Quality
+- [[Testing Strategy]]
+
+### Product
+- [[UI-화면구성]]
+
+### Decisions & Reference
 - [[ADR-Design Decisions]]
+- [[Glossary]]
