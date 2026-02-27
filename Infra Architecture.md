@@ -1,5 +1,11 @@
 # Infra Architecture
 
+## Architecture Diagrams
+
+### Overview (High-level)
+![Architecture Overview](images/10_architecture_overview.png)
+
+### Detailed (K8s Resource Topology)
 ![Detailed Architecture](images/11_architecture_detail.png)
 
 ---
@@ -73,6 +79,35 @@
    - 실패: **24시간 보존** 후 TTL Controller 자동 정리 (`ttlSecondsAfterFinished: 86400`)
 
 > 전체 상태 머신 및 sequence diagram → [[Execution Lifecycle]]
+
+---
+
+## Phase 0 (현재: 로컬 동기) vs Target (Phase 3+: K8s Job 비동기)
+
+**Phase 0** — Web 프로세스에서 엔진을 직접 호출(동기). 결과는 API 응답으로 즉시 반환.
+
+```mermaid
+flowchart LR
+    U[User] --> W["Flask Web (app.py)"]
+    W --> E["Immutable Engine"]
+    E --> A["Adapter (derived metrics/charts)"]
+    A --> W
+    W --> U
+```
+
+**Target (Phase 3+)** — Web은 요청/조회만 담당(Stateless). 실행은 Worker(Job Pod)로 분리(Ephemeral). 결과/상태는 MySQL에 persist.
+
+```mermaid
+flowchart LR
+    U[User] --> W["Web: Flask Deployment (Stateless)"]
+    W -->|"INSERT PENDING + create Job"| J["K8s Job"]
+    J --> P["Worker Pod (Ephemeral)"]
+    P --> E["Immutable Engine"]
+    E --> A["Adapter Layer"]
+    A --> DB[("MySQL: Source of Truth")]
+    W -->|"GET /status/<run_id>"| DB
+    W --> U
+```
 
 ---
 

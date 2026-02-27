@@ -1,11 +1,13 @@
 # Design Principles
 
-이 문서는 플랫폼의 **아키텍처 헌법**을 정의한다.
-CLAUDE.md(프로젝트 규칙 SoT)의 10개 Strict Rules를 **"왜 이 규칙이 필요한가"** 관점에서 8가지 원칙으로 재구성한 것이다.
+프로젝트 규칙 SoT의 10개 Strict Rules를 **"왜 이 규칙이 필요한가"** 관점에서 8가지 원칙으로 재구성한 것이다.
 모든 설계 결정과 구현은 아래 원칙을 따르며, 위반 시 운영 장애 또는 재현성 파괴를 초래한다.
 
+> **Scope:** 이 문서는 8개의 **아키텍처 수준 원칙**을 다룬다.
+> 구현 수준 규칙(Matplotlib Agg 백엔드, 환경변수/Secret 관리, DB Session Safety, Immutable Image Tags)은
+> 프로젝트 내부 규칙 문서의 Rule 5, 7, 9, 10을 참조할 것.
+
 > 원칙의 근거와 대안 비교는 [[ADR-Design Decisions]]에서 확인할 수 있다.
-> 의도적으로 제외한 항목 → [[Scope & Non-Goals]]
 
 ---
 
