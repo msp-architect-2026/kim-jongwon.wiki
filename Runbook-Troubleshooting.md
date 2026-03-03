@@ -236,7 +236,7 @@ spec:
 - 수동 재시작보다 **원인 분석 우선**
 - 모든 로그 추적은 **stdout/stderr 기반** (파일 로그 없음, [[Rulebook]] Rule 8)
 - 인프라 변경은 **Git 기반** (수동 kubectl apply 지양, GitOps 경로 사용)
-- 롤백은 git revert → Argo CD sync → [[CI_CD_GitOps]] 참조
+- 롤백 절차 → [[Rollback Runbook]] (상세 Step-by-Step), [[CI_CD_GitOps]] (전략 요약)
 
 ---
 
@@ -377,5 +377,6 @@ curl -sS http://localhost:5000/health
 
 - [[Execution Lifecycle]] — 상태 머신, Failure 분류
 - [[Design Principles]] — Observability 원칙 (Principle 4)
+- [[Rollback Runbook]] — 상세 롤백 절차, 검증 체크리스트, 실제 장애 사례
 - [[Security Model]] — RBAC 및 namespace 격리
-- [[CI_CD_GitOps]] — 롤백 절차
+- [[CI_CD_GitOps]] — 배포 전략 및 롤백 요약

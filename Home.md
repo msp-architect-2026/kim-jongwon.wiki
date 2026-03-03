@@ -90,7 +90,8 @@ flowchart TB
 - [[Reproducibility]] — 재현성 식별자, 저장 경계 (MUST/SHOULD/MUST NOT)
 
 ### Delivery & Ops
-- [[CI_CD_GitOps]] — CI 파이프라인, GitOps 전략, 롤백 절차
+- [[CI_CD_GitOps]] — CI 파이프라인, GitOps 전략, Image Tag Strategy
+- [[Rollback Runbook]] — Git 기반 롤백 절차, 검증 체크리스트, 실제 장애 사례
 - [[Runbook-Troubleshooting]] — run_id 기반 장애 추적, 시나리오별 대응
 
 ### Product & Decisions

@@ -18,6 +18,7 @@
 
 ### Delivery & Operations
 - [[CI_CD_GitOps]]
+- [[Rollback Runbook]]
 - [[Security Model]]
 - [[Runbook-Troubleshooting]]
 

@@ -95,7 +95,7 @@ Web은 Job 생성 시 template의 image 필드를 참조하므로, 두 매니페
 
 `kubectl rollout undo`는 사용하지 않는다. 롤백도 GitOps 경로를 따른다.
 
-### 절차 (3 Steps)
+### 절차 요약 (3 Steps)
 
 1. **Image tag 복원:**
    `k8s/web-deployment.yaml`의 image tag를 이전 known-good SHA로 변경 → commit → main에 push
@@ -104,6 +104,8 @@ Web은 Job 생성 시 template의 image 필드를 참조하므로, 두 매니페
    `curl http://<ingress>/health` → 200 OK
 3. **기능 검증:**
    테스트 백테스트 제출 → `/status/<run_id>` → `SUCCEEDED` 확인
+
+> **상세 절차** (Step-by-Step 명령, 검증 체크리스트, Promote PR 처리, 리허설 템플릿) → [[Rollback Runbook]]
 
 ---
 
@@ -134,6 +136,7 @@ CI commit 단계를 제거하지만 Argo CD 확장 의존성이 추가되므로,
 
 - [[Design Principles]] — GitOps 원칙 (Principle 6)
 - [[Infra Architecture]] — GitOps Integration 상세
+- [[Rollback Runbook]] — 상세 롤백 절차, 검증 체크리스트, 실제 장애 사례
 - [[Security Model]] — 이미지 공급망 및 Secret 관리
 - [[Testing Strategy]] — CI에서의 테스트 실행
 - [[ADR-Design Decisions]] — ADR-005 (Immutable Image Tags)
