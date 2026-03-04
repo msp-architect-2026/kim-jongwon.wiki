@@ -24,6 +24,7 @@
 
 ### Quality
 - [[Testing Strategy]]
+- [[E2E-demo-verification|E2E Demo Verification]]
 
 ### Product
 - [[UI-화면구성]]

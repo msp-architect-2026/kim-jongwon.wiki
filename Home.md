@@ -12,9 +12,9 @@ Kubernetes Job 기반 비동기 아키텍처 + GitOps로 모더니제이션한 �
 | Phase 1 | Containerization & Local Parity | ✅ Completed |
 | Phase 2 | Kubernetes Runtime + Data Layer | ✅ Completed |
 | Phase 3 | Web → K8s Job Orchestration | ✅ Completed |
-| Phase 4 | Automation & GitOps (CI/CD) | 🚧 In Progress |
-| Phase 5 | Observability Verification & Demo | 📋 Planned |
-| Phase 6 | Documentation & Retrospective | 📋 Planned |
+| Phase 4 | Automation & GitOps (CI/CD) | ✅ Completed |
+| Phase 5 | Observability Verification & Demo | ✅ Completed |
+| Phase 6 | Documentation & Retrospective | 🚧 In Progress |
 
 ---
 
@@ -93,6 +93,10 @@ flowchart TB
 - [[CI_CD_GitOps]] — CI 파이프라인, GitOps 전략, Image Tag Strategy
 - [[Rollback Runbook]] — Git 기반 롤백 절차, 검증 체크리스트, 실제 장애 사례
 - [[Runbook-Troubleshooting]] — run_id 기반 장애 추적, 시나리오별 대응
+
+### Quality
+- [[Testing Strategy]]
+- [[E2E-demo-verification|E2E Demo Verification]] — run_id 기반 end-to-end 데모/검증 기록
 
 ### Product & Decisions
 - [[UI-화면구성]] — 5-tab 대시보드, 데이터 계약
