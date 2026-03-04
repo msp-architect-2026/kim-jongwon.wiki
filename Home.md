@@ -99,5 +99,5 @@ flowchart TB
 - [[E2E-demo-verification|E2E Demo Verification]] — run_id 기반 end-to-end 데모/검증 기록
 
 ### Product & Decisions
-- [[UI-Screens|UI 화면 구성]] — 5-tab 대시보드, 데이터 계약
+- [[UI-Screens]] — 5-tab 대시보드, 데이터 계약
 - [[ADR-Design Decisions]] — 8개 ADR (K8s Job, JSON, Stateless, API, Image Tags, Flask, MySQL, Raw YAML)
