@@ -1,4 +1,4 @@
-# Rollback Runbook — Stock Backtesting Platform
+# 롤백 런북 (Rollback Runbook)
 
 이 문서는 **Web Deployment의 이미지 태그 롤백** 절차를 정의한다.
 GitOps 원칙([[CI_CD_GitOps]])에 따라 `kubectl rollout undo`가 아닌 **Git 기반 롤백**을 표준으로 한다.

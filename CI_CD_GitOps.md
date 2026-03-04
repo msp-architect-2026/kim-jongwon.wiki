@@ -1,4 +1,4 @@
-# CI/CD & GitOps
+# CI/CD & GitOps (CI_CD_GitOps)
 
 ## 목표
 

@@ -1,4 +1,4 @@
-# Glossary
+# 용어집 (Glossary)
 
 Wiki 전반에서 사용되는 핵심 용어 정의.
 

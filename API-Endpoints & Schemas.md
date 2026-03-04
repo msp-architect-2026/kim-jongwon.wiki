@@ -1,4 +1,4 @@
-# API - Endpoints & Schemas
+# API 엔드포인트 & 스키마 (API Endpoints & Schemas)
 
 ## 설계 원칙
 

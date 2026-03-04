@@ -1,4 +1,4 @@
-# Execution Lifecycle
+# 실행 라이프사이클 (Execution Lifecycle)
 
 이 문서는 백테스트 실행의 **상태 머신**, **K8s Job 규격**, **생명주기 정책**을 정의한다.
 

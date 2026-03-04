@@ -1,4 +1,4 @@
-# Scope & Non-Goals
+# 범위 및 비목표 (Scope & Non-Goals)
 
 이 문서는 프로젝트의 **범위**와 **의도적으로 제외한 항목**을 정의한다.
 각 Non-Goal에는 "왜 하지 않는가"에 대한 근거가 있다.
@@ -33,10 +33,10 @@ Docker 컨테이너로 감싸고 Kubernetes Job으로 실행하는 **클라우�
 | **SQLite production 사용** | 다중 Pod 동시 쓰기 불가. Production은 MySQL StatefulSet. SQLite는 로컬 개발 전용. | [[ADR-Design Decisions]] (ADR-007) |
 | **Prometheus/Grafana 대시보드** | Phase 5 NICE-TO-HAVE. stdout/stderr 구조화 로깅 + kubectl logs가 마감 필수 요건. | [[Design Principles]] (Principle 4) |
 | **Helm/Kustomize** | MVP 규모에서 raw YAML이 더 투명. 매니페스트 8개 수준에서 템플릿 엔진의 추상화 비용이 이점을 초과. | [[ADR-Design Decisions]] (ADR-008) |
-| **Candlestick chart / Intraday** | Phase 2+ 선택적 UI feature. 핵심 인프라 완성이 우선. | [[UI-화면구성]] |
+| **Candlestick chart / Intraday** | Phase 2+ 선택적 UI feature. 핵심 인프라 완성이 우선. | [[UI-Screens|UI 화면 구성]] |
 | **DB 마이그레이션 도구 (Alembic 등)** | additive-only 스키마 정책([[Rulebook]] Rule 2)으로 breaking change가 없으므로, MVP에서 마이그레이션 도구 불필요. | [[Design Principles]] (Principle 2) |
 | **게시판/IoT/AI 연동** | Phase 7+ 확장 가능성으로만 존재. 현재 마감 범위에 포함되지 않음. | — |
-| **Sortable/filterable trade table** | 클라이언트 측 JS enhancement. 우선순위 낮음. | [[UI-화면구성]] |
+| **Sortable/filterable trade table** | 클라이언트 측 JS enhancement. 우선순위 낮음. | [[UI-Screens|UI 화면 구성]] |
 
 ---
 

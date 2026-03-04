@@ -1,4 +1,4 @@
-# ADR - Architecture Decision Records
+# 아키텍처 의사결정 기록 (ADR - Architecture Decision Records)
 
 이 문서는 주요 설계 의사결정을 기록한다.
 

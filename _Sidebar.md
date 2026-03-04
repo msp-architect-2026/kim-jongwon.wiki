@@ -1,35 +1,38 @@
 ## Wiki Navigation
 
-- [[Home]]
-- [[Design Principles]]
-- [[Scope & Non-Goals]]
+### Home
+[[Home|홈]]
+
+### Foundations
+[[Design Principles|설계 원칙]]
+[[Scope & Non-Goals|범위 및 비목표]]
 
 ### Architecture
-- [[Infra Architecture]]
-- [[App Architecture]]
+[[Infra Architecture|인프라 아키텍처]]
+[[App Architecture|애플리케이션 아키텍처]]
 
-### Execution Model
-- [[Execution Lifecycle]]
-- [[API-Endpoints & Schemas]]
+### Execution
+[[Execution Lifecycle|실행 라이프사이클]]
+[[API-Endpoints & Schemas|API 엔드포인트 & 스키마]]
 
-### Data & Reproducibility
-- [[ERD-Data Model]]
-- [[Reproducibility]]
+### Data
+[[ERD-Data Model|ERD & 데이터 모델]]
+[[Reproducibility|재현성]]
 
 ### Delivery & Operations
-- [[CI_CD_GitOps]]
-- [[Rollback Runbook]]
-- [[Security Model]]
-- [[Runbook-Troubleshooting]]
+[[CI_CD_GitOps|CI/CD & GitOps]]
+[[Rollback Runbook|롤백 런북]]
+[[Security Model|보안 모델]]
+[[Runbook-Troubleshooting|트러블슈팅 런북]]
 
 ### Quality
-- [[Testing Strategy]]
-- [[E2E-demo-verification|E2E Demo Verification]]
+[[Testing Strategy|테스트 전략]]
+[[E2E-demo-verification|E2E 데모 검증]]
 
 ### Product
-- [[UI-화면구성]]
+[[UI-Screens|UI 화면 구성]]
 
 ### Decisions & Reference
-- [[ADR-Design Decisions]]
-- [[Rulebook]]
-- [[Glossary]]
+[[ADR-Design Decisions|ADR]]
+[[Rulebook|Rulebook]]
+[[Glossary|용어집]]

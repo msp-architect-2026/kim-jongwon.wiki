@@ -1,4 +1,4 @@
-# Infra Architecture
+# 인프라 아키텍처 (Infra Architecture)
 
 ## Architecture Diagrams
 

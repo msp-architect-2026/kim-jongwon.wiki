@@ -1,4 +1,4 @@
-# Security Model
+# 보안 모델 (Security Model)
 
 이 문서는 플랫폼의 보안 관련 설계 결정을 한곳에 통합한다.
 각 결정은 프로젝트 비타협 규칙([[Rulebook]])에 근거한다.

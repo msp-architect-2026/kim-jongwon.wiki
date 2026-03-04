@@ -1,4 +1,4 @@
-# E2E Demo Verification
+# E2E 데모 검증 (E2E Demo Verification)
 
 ← [[Home]] | [[Testing Strategy]] | [[Execution Lifecycle]] | [[Runbook-Troubleshooting]] | [[Rulebook]]
 

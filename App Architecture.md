@@ -1,4 +1,4 @@
-# App Architecture
+# 애플리케이션 아키텍처 (App Architecture)
 
 ## 1. Evolution: Sync → Async
 

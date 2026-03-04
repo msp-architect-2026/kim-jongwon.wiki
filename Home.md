@@ -1,4 +1,4 @@
-# Stock Backtesting Platform Wiki
+# 홈 (Home)
 
 레거시 동기식 백테스트 엔진을 **한 줄도 수정하지 않고**,
 Kubernetes Job 기반 비동기 아키텍처 + GitOps로 모더니제이션한 설계 문서.
@@ -99,5 +99,5 @@ flowchart TB
 - [[E2E-demo-verification|E2E Demo Verification]] — run_id 기반 end-to-end 데모/검증 기록
 
 ### Product & Decisions
-- [[UI-화면구성]] — 5-tab 대시보드, 데이터 계약
+- [[UI-Screens|UI 화면 구성]] — 5-tab 대시보드, 데이터 계약
 - [[ADR-Design Decisions]] — 8개 ADR (K8s Job, JSON, Stateless, API, Image Tags, Flask, MySQL, Raw YAML)

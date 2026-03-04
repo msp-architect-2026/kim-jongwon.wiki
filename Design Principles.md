@@ -1,4 +1,4 @@
-# Design Principles
+# 설계 원칙 (Design Principles)
 
 [[Rulebook]]의 10개 Strict Rules를 **"왜 이 규칙이 필요한가"** 관점에서 8가지 원칙으로 재구성한 것이다.
 모든 설계 결정과 구현은 아래 원칙을 따르며, 위반 시 운영 장애 또는 재현성 파괴를 초래한다.

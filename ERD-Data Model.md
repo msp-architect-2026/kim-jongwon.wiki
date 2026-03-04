@@ -1,4 +1,4 @@
-# ERD - Data Model
+# ERD & 데이터 모델 (ERD Data Model)
 
 ```mermaid
 erDiagram

@@ -1,4 +1,4 @@
-# Testing Strategy
+# 테스트 전략 (Testing Strategy)
 
 이 문서는 프로젝트의 테스트 전략, 범위, 실행 방법을 정의한다.
 
