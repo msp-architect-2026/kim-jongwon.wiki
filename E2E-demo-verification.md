@@ -78,7 +78,7 @@ DB 자격증명은 K8s Secret(`web-secret`)에서 자동으로 읽어와 사용�
 
 ## 4. State Transition Verification
 
-Run이 올바른 [[Execution Lifecycle|상태 머신]]을 따랐는지 검증합니다.
+Run이 올바른 [[상태 머신|Execution Lifecycle]]을 따랐는지 검증합니다.
 상태 전이는 단방향(forward-only)입니다.
 
 ```
@@ -103,7 +103,7 @@ PENDING → RUNNING → SUCCEEDED
 
 ## 5. Observability Verification (Rule 8)
 
-[[Rulebook|Rule 8]]은 모든 로그에 `[run_id=...]`를 포함하고, stdout/stderr로만 출력할 것을 요구합니다.
+[[Rule 8|Rulebook]]은 모든 로그에 `[run_id=...]`를 포함하고, stdout/stderr로만 출력할 것을 요구합니다.
 아래 명령으로 동일한 `run_id`가 Web, Worker, DB 전 구간에서 추적 가능한지 확인합니다.
 
 ### Web 로그 확인
@@ -183,7 +183,7 @@ kubectl exec -n $NAMESPACE $MYSQL_POD -- \
 | 상태 머신 준수 | PENDING → RUNNING → SUCCEEDED (timestamp 순서 정합) |
 | run_id 전 구간 추적 | Web log, Worker log, DB record에서 동일 run_id 확인 |
 
-**[[Rulebook|Rule 8]] Observability 요구사항이 end-to-end로 충족됨을 확인합니다.**
+**[[Rule 8|Rulebook]] Observability 요구사항이 end-to-end로 충족됨을 확인합니다.**
 
 ---
 
