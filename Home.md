@@ -92,11 +92,12 @@ flowchart TB
 ### Delivery & Ops
 - [[CI_CD_GitOps]] — CI 파이프라인, GitOps 전략, Image Tag Strategy
 - [[Rollback Runbook]] — Git 기반 롤백 절차, 검증 체크리스트, 실제 장애 사례
+- [[배포 & 셋업 가이드|Deployment-and-Setup-Guide]] — 환경 구축, K8s 배포 절차, DB 초기화
 - [[Runbook-Troubleshooting]] — run_id 기반 장애 추적, 시나리오별 대응
 
 ### Quality
 - [[Testing Strategy]]
-- [[E2E-demo-verification|E2E Demo Verification]] — run_id 기반 end-to-end 데모/검증 기록
+- [[E2E Demo Verification|E2E-demo-verification]] — run_id 기반 end-to-end 데모/검증 기록
 
 ### Product & Decisions
 - [[UI-Screens]] — 5-tab 대시보드, 데이터 계약

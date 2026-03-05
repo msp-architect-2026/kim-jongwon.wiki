@@ -23,6 +23,7 @@
 - [[CI/CD & GitOps|CI_CD_GitOps]]
 - [[롤백 런북|Rollback Runbook]]
 - [[보안 모델|Security Model]]
+- [[배포 & 셋업 가이드|Deployment-and-Setup-Guide]]
 - [[트러블슈팅 런북|Runbook-Troubleshooting]]
 
 ### Quality
@@ -34,5 +35,5 @@
 
 ### Decisions & Reference
 - [[ADR|ADR-Design Decisions]]
-- [[Rulebook|Rulebook]]
+- [[Rulebook]]
 - [[용어집|Glossary]]

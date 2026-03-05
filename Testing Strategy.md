@@ -34,7 +34,7 @@
 |---|---|---|---|
 | **Unit** | `tests/test_day39.py` | Adapter 함수, 스키마 구조, 메트릭 계산, figure leak | 현재 테스트의 대부분 |
 | **Integration** | `tests/test_day39.py` | Flask test client 기반 endpoint 테스트 | app context 내에서 실행 |
-| **E2E** | `scripts/demo.sh` + [[E2E-demo-verification|E2E Demo Verification]] | 전체 파이프라인: 백테스트 제출 → 상태 폴링 → 결과 확인 | Phase 5 deliverable |
+| **E2E** | `scripts/demo.sh` + [[E2E Demo Verification|E2E-demo-verification]] | 전체 파이프라인: 백테스트 제출 → 상태 폴링 → 결과 확인 | Phase 5 deliverable |
 | **Structure** | `test_structure.py` | 프로젝트 디렉터리/파일 구조 검증 | 필수 파일 존재 여부 확인 |
 
 **현재 상태 (as of Phase 3 완료 시점):**
