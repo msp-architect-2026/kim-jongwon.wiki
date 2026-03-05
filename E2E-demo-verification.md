@@ -3,7 +3,7 @@
 ## 1. Purpose
 
 이 문서는 백테스팅 플랫폼의 전체 파이프라인을 end-to-end로 실행한 결과를 기록하고,
-[[Rulebook]] Rule 8 (Observability) 준수 여부를 실제 `run_id`를 통해 검증합니다.
+[[Rule 8|Rulebook]] (Observability) 준수 여부를 실제 `run_id`를 통해 검증합니다.
 
 검증 대상 흐름:
 
@@ -17,6 +17,8 @@ User Request → Web (PENDING insert) → K8s Job (Worker) → MySQL Persistence
 
 - **Kubernetes namespace:** `stock-backtest`
 - **Demo script:** `scripts/demo.sh`
+
+> **Info:** `scripts/demo.sh`는 `web-secret`에서 DB 자격증명을 안전하게 읽어와 백테스트를 제출하고 `/status/<run_id>`를 폴링한 뒤 결과/로그 검증을 자동화하는 스크립트입니다.
 
 ### Quick Start (권장)
 
@@ -32,7 +34,7 @@ bash scripts/demo.sh
 
 ### Cluster Snapshot
 
-![k9s pods snapshot](images/demo/04_k9s_pods_jobs.png)
+[![k9s pods snapshot](images/demo/04_k9s_pods_jobs.png)](images/demo/04_k9s_pods_jobs.png)
 
 > k9s로 확인한 Pod 상태. (Worker Job은 실행 완료 후 자동 삭제(Clean-up)된 상태입니다.)
 
@@ -83,7 +85,7 @@ RUN_ID_SHORT=${RUN_ID:0:8}
 | sharpe_ratio | 0.1096 |
 | max_drawdown_pct | 25.8800 |
 
-![demo.sh success output](images/demo/01_demo_sh_succeeded.png)
+[![demo.sh success output](images/demo/01_demo_sh_succeeded.png)](images/demo/01_demo_sh_succeeded.png)
 
 > demo.sh 성공 출력 (run_id, 상태 전이, metrics 확인).
 
@@ -112,7 +114,7 @@ PENDING → RUNNING → SUCCEEDED
 - `started_at` → Worker Pod가 시작되어 `RUNNING`으로 상태를 전이한 시점
 - `completed_at` + `status=SUCCEEDED` → Worker가 엔진 실행을 완료하고 결과를 MySQL에 persist한 시점
 
-![mysql row evidence](images/demo/03_mysql_row_evidence.png)
+[![mysql row evidence](images/demo/03_mysql_row_evidence.png)](images/demo/03_mysql_row_evidence.png)
 
 > DB row 증거: run_id, status, timestamps 확인. 자격증명은 표시되지 않습니다.
 
@@ -133,7 +135,7 @@ PENDING → RUNNING → SUCCEEDED
 kubectl logs -n stock-backtest -l app=web --tail=200 | grep "$RUN_ID"
 ```
 
-![web logs trace by run_id](images/demo/02_web_logs_run_id.png)
+[![web logs trace by run_id](images/demo/02_web_logs_run_id.png)](images/demo/02_web_logs_run_id.png)
 
 > Web 로그에서 run_id로 추적한 결과.
 
@@ -216,7 +218,7 @@ kubectl exec -n $NAMESPACE $MYSQL_POD -- \
 
 - [[Execution Lifecycle]] — 상태 머신, Job 규격, Failure 분류
 - [[Runbook-Troubleshooting]] — run_id 기반 장애 추적, 시나리오별 대응
-- [[Rulebook]] — Rule 8 (Observability), Rule 1 (엔진 불변)
+- [[Rule 8|Rulebook]] (Observability), [[Rule 1|Rulebook]] (엔진 불변)
 - [[Reproducibility]] — 재현성 식별자, 데이터 공급 전략
 - [[ERD-Data Model]] — `backtest_results` 테이블 스키마
 - [[API-Endpoints & Schemas]] — Endpoint 목록, Request/Response 스키마

@@ -15,10 +15,10 @@
 
 | 위협 | 대응 | 비고 |
 |---|---|---|
-| Secret 유출 (DB 비밀번호 등) | Git에 실제 secret 커밋 금지 ([[Rulebook]] Rule 7) | `.gitignore`에 `k8s/secret.yaml` 포함 |
+| Secret 유출 (DB 비밀번호 등) | Git에 실제 secret 커밋 금지 ([[Rule 7|Rulebook]]) | `.gitignore`에 `k8s/secret.yaml` 포함 |
 | 컨테이너 권한 과다 | RBAC 최소 권한 원칙 | namespace-scoped Role만 사용 |
 | Worker의 외부 네트워크 접근 | Worker Pod 격리 (egress 제한) | 내부 DB 접근만 필요 |
-| 이미지 변조/덮어쓰기 | Immutable image tags ([[Rulebook]] Rule 10) | 동일 태그 재push 금지 |
+| 이미지 변조/덮어쓰기 | Immutable image tags ([[Rule 10|Rulebook]]) | 동일 태그 재push 금지 |
 | 입력 기반 공격 (path traversal 등) | Web에서 입력 검증 + sanitization | `user_error` 분류 (HTTP 400) |
 
 **명시적 Non-Goal:**
@@ -64,7 +64,7 @@ Web Pod의 ServiceAccount(`web-sa`)에 부여되는 권한:
 1. `DATABASE_URL` 우선 적용
 2. 없을 경우 `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`로 fallback
 
-> [[Rulebook]]의 Rule 7 (Configuration & Secrets) 참조
+> [[Rule 7|Rulebook]] (Configuration & Secrets) 참조
 
 ---
 
@@ -72,7 +72,7 @@ Web Pod의 ServiceAccount(`web-sa`)에 부여되는 권한:
 
 | 정책 | 내용 | 근거 |
 |---|---|---|
-| 이미지 태그 | `:<git-sha-short>` (7자리) | [[Rulebook]] Rule 10 — 배포 추적 + 롤백 보장 |
+| 이미지 태그 | `:<git-sha-short>` (7자리) | [[Rule 10|Rulebook]] — 배포 추적 + 롤백 보장 |
 | `latest` 태그 | Production 배포에서 **금지** | 어떤 코드가 실행 중인지 추적 불가 |
 | 태그 덮어쓰기 | **금지** | 동일 태그 = 동일 이미지 불변성 보장 |
 | 레지스트리 | GHCR (`ghcr.io/<owner>/stock-backtest`) | Private repo인 경우 `imagePullSecrets` 필요 |

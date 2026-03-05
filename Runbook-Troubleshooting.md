@@ -400,7 +400,7 @@ argocd app diff stock-backtest
 ## 운영 원칙
 
 - 수동 재시작보다 **원인 분석 우선**
-- 모든 로그 추적은 **stdout/stderr 기반** (파일 로그 없음, [[Rulebook]] Rule 8)
+- 모든 로그 추적은 **stdout/stderr 기반** (파일 로그 없음, [[Rule 8|Rulebook]])
 - 인프라 변경은 **Git 기반** (수동 kubectl apply 지양, GitOps 경로 사용)
 - 롤백 절차 → [[Rollback Runbook]] (상세 Step-by-Step), [[CI_CD_GitOps]] (전략 요약)
 
@@ -442,8 +442,8 @@ kubectl rollout status deployment/web -n stock-backtest
 kubectl rollout history deployment/web -n stock-backtest
 
 # Ingress 없이 임시 포트포워드
-kubectl port-forward -n stock-backtest svc/web 5000:5000
-curl -sS http://localhost:5000/health
+kubectl port-forward -n stock-backtest svc/web 8080:80
+curl -sS http://localhost:8080/health
 ```
 
 ---

@@ -26,7 +26,7 @@
 ## How to use this page
 
 - 위키 내에서 특정 Rule 번호를 언급할 때는 `[[Rulebook]]`로 링크한다.
-- 예: "Matplotlib Agg 백엔드 사용은 [[Rulebook]] Rule 5에 해당한다."
+- 예: "Matplotlib Agg 백엔드 사용은 [[Rule 5|Rulebook]]에 해당한다."
 - 이 페이지가 프로젝트 규칙의 **단일 공개 참조점(Single Public Reference)** 이다.
 
 ---

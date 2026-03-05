@@ -5,7 +5,7 @@
 
 > **Scope:** 이 문서는 8개의 **아키텍처 수준 원칙**을 다룬다.
 > 구현 수준 규칙(Matplotlib Agg 백엔드, 환경변수/Secret 관리, DB Session Safety, Immutable Image Tags)은
-> [[Rulebook]]의 Rule 5, 7, 9, 10을 참조할 것.
+> [[Rule 5|Rulebook]], [[Rule 7|Rulebook]], [[Rule 9|Rulebook]], [[Rule 10|Rulebook]]을 참조할 것.
 
 > 원칙의 근거와 대안 비교는 [[ADR-Design Decisions]]에서 확인할 수 있다.
 

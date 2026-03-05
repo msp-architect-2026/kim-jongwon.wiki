@@ -79,7 +79,7 @@ curl -s -w "\nHTTP=%{http_code}\n" -H "Host: stock-backtest.local" http://localh
 
 - MySQL StatefulSet, Argo CD Application 설정의 롤백은 별도 절차.
 - Worker Job 이미지는 `WORKER_IMAGE` 환경변수로 Web Deployment와 함께 롤백된다.
-- 이미지 태그 전략은 [[Rulebook]] Rule 10, 상세는 [[CI_CD_GitOps]] 참조.
+- 이미지 태그 전략은 [[Rule 10|Rulebook]], 상세는 [[CI_CD_GitOps]] 참조.
 
 ---
 
@@ -166,6 +166,9 @@ Git 이력에 롤백 기록이 남으며, GitOps 원칙을 준수한다.
 **argocd CLI 사용:**
 
 ```bash
+# Argo CD 로그인 (port-forward 9090 사전 필요)
+argocd login localhost:9090 --insecure
+
 # 이전 정상 commit의 full SHA 확인
 git log --oneline main | head -10
 PREV_COMMIT_FULL=<40자리_full_SHA>
@@ -257,6 +260,8 @@ sed -i -E "s|image: ghcr\.io/msp-architect-2026/stock-backtest:[a-f0-9]{7}|image
 sed -i "/name: WORKER_IMAGE/{n; s|value: \".*\"|value: \"${IMAGE}\"|}" \
   k8s/web-deployment.yaml
 ```
+
+> **⚠️ MUST DO:** sed 실행 후 반드시 `git diff`로 의도한 라인(WORKER_IMAGE 등)만 정확히 수정되었는지 눈으로 확인하세요.
 
 #### Step 4: 변경 확인 + 커밋
 
@@ -643,7 +648,7 @@ Secret 관리 정책, RBAC, 이미지 공급망 보안의 전체 사양은 [[Sec
 
 | 항목 | 확인 |
 |---|---|
-| PR/커밋에 실제 Secret 값이 포함되지 않았는가 | [[Rulebook]] Rule 7 |
+| PR/커밋에 실제 Secret 값이 포함되지 않았는가 | [[Rule 7|Rulebook]] |
 | GHCR에서 대상 이미지 태그가 존재하는가 | 6-1 ImagePullBackOff 참조 |
 | `argocd-app.yaml`에서 `secret-template.yaml`이 exclude되어 있는가 | 6-3 실제 장애 사례 참조 |
 | Private repo 전환 시 `imagePullSecrets` 설정이 완료되었는가 | [[Security Model]] 참조 |
@@ -657,4 +662,4 @@ Secret 관리 정책, RBAC, 이미지 공급망 보안의 전체 사양은 [[Sec
 - [[Execution Lifecycle]] — 상태 머신, Job Lifecycle Policy
 - [[Security Model]] — Secret 관리, RBAC, 이미지 공급망 보안
 - [[Reproducibility]] — 재현성 식별자, 이미지 태그와 재현성의 관계
-- [[Rulebook]] — Rule 7 (Secret), Rule 10 (Immutable Image Tags)
+- [[Rule 7|Rulebook]] (Secret), [[Rule 10|Rulebook]] (Immutable Image Tags)

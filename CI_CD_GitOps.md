@@ -2,7 +2,7 @@
 
 ## 목표
 
-- 이미지 불변성(Immutable Image Tags) 보장 ([[Rulebook]] Rule 10)
+- 이미지 불변성(Immutable Image Tags) 보장 ([[Rule 10|Rulebook]])
 - 선언형 배포 (Declarative Deployment)
 - Drift 자동 복구 (Auto-sync + Self-heal)
 - Git 기반 롤백 전략 (git revert → Argo CD sync)

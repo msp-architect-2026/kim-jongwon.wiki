@@ -131,7 +131,7 @@ Worker는 실행 결과와 함께 아래 **재현성(Reproducibility) 필드**�
 |---|---|---|
 | `data_hash` | 입력 OHLCV CSV의 SHA-256 해시 | **엔진 실행 전에** `data/<TICKER>.csv`(또는 `data/<TICKER>` 파일) 내용을 읽어 SHA-256 계산 후 저장 |
 | `image_tag` | 현재 실행 중인 Docker 이미지 태그 | 기본은 환경변수 `IMAGE_TAG` 값을 저장 (없으면 로컬/dev 폴백 허용) |
-| `engine_version` | 엔진 코드 버전(감사용) | **별도 컬럼 아님** — `image_tag` 값과 동일. ERD에서는 `image_tag` 컬럼 하나로 통합 저장. engine.py가 불변([[Rulebook]] Rule 1)이므로 image_tag = engine_version. |
+| `engine_version` | 엔진 코드 버전(감사용) | **별도 컬럼 아님** — `image_tag` 값과 동일. ERD에서는 `image_tag` 컬럼 하나로 통합 저장. engine.py가 불변([[Rule 1|Rulebook]])이므로 image_tag = engine_version. |
 
 ✅ 권장 환경변수 표준:
 - `IMAGE_TAG`: `ghcr.io/<org>/<repo>:<git-sha-short>` 또는 `<git-sha-short>`

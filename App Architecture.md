@@ -89,7 +89,7 @@ stock_backtest/
 ## 5. Adapter Layer (Post-Processing)
 
 Adapter는 엔진 출력으로부터 **파생 데이터를 생성**하는 계층이다.
-엔진 코드를 수정하지 않고 UI에 필요한 추가 지표와 차트를 제공한다 ([[Rulebook]] Rule 1 준수).
+엔진 코드를 수정하지 않고 UI에 필요한 추가 지표와 차트를 제공한다 ([[Rule 1|Rulebook]] 준수).
 
 ### Adapter에서 허용되는 작업
 - equity_curve → drawdown_curve 유도
@@ -158,7 +158,7 @@ graph TD
 - `worker.py` → `engine`, `adapters`, `rules` 의존 허용
 - `models.py` → `extensions.py`만 의존 (역방향 금지)
 - `extensions.py`는 **어떤 모듈도 import하지 않음** — 순환 import 방지를 위한 독립 모듈
-- `backtest/engine.py`는 **수정 금지** ([[Rulebook]] Rule 1, 점선 표시)
+- `backtest/engine.py`는 **수정 금지** ([[Rule 1|Rulebook]], 점선 표시)
 - `adapters/` → `engine` 출력만 참조 (엔진 내부 로직 접근 금지)
 
 ---

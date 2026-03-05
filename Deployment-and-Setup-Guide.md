@@ -48,8 +48,9 @@ kubectl apply -n $NS -f k8s/configmap.yaml
 
 # 3. Secret (실값 커밋 금지 — 템플릿 복사 후 로컬 적용 또는 kubectl create)
 kubectl create secret generic web-secret -n $NS \
+  --from-literal=MYSQL_ROOT_PASSWORD='<root-password>' \
   --from-literal=DB_USER=backtest \
-  --from-literal=DB_PASSWORD='<your-password>'
+  --from-literal=DB_PASSWORD='<app-password>'
 
 # 4. MySQL StatefulSet
 kubectl apply -n $NS -f k8s/mysql-statefulset.yaml
@@ -84,6 +85,8 @@ rg -n "db\.create_all\(" app.py
 ```
 
 ### DDL 주입 절차
+
+> ⚠️ 주의: 반드시 프로젝트 루트 디렉터리에서 실행해야 하며, `sql/backtest_results.sql` 파일이 존재해야 합니다.
 
 ```bash
 # Step 1. MySQL Pod 이름 확인

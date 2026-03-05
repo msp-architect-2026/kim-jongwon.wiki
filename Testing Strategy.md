@@ -11,10 +11,10 @@
 
 | 목표 | 설명 |
 |---|---|
-| **API Contract 안전성** | Additive-only 정책([[Rulebook]] Rule 2) 준수 확인 — 기존 필드 미삭제, 응답 스키마 유지 |
+| **API Contract 안전성** | Additive-only 정책([[Rule 2|Rulebook]]) 준수 확인 — 기존 필드 미삭제, 응답 스키마 유지 |
 | **Adapter 정확성** | 엔진 출력 → 파생 데이터(drawdown, metrics, charts) 변환 로직 검증 |
-| **재현성 invariant** | 동일 입력 → 동일 출력 보장 (엔진 불변성 [[Rulebook]] Rule 1 전제) |
-| **메모리 안전성** | Matplotlib figure leak 방지 (`plt.close(fig)` 호출 확인, [[Rulebook]] Rule 5) |
+| **재현성 invariant** | 동일 입력 → 동일 출력 보장 (엔진 불변성 [[Rule 1|Rulebook]] 전제) |
+| **메모리 안전성** | Matplotlib figure leak 방지 (`plt.close(fig)` 호출 확인, [[Rule 5|Rulebook]]) |
 
 ---
 
@@ -48,7 +48,7 @@
 ### 로컬 실행
 
 ```bash
-# 프로젝트 루트에서 실행 ([[Rulebook]] Rule 3 — 하위 폴더에서 실행 금지)
+# 프로젝트 루트에서 실행 ([[Rule 3|Rulebook]] — 하위 폴더에서 실행 금지)
 pytest tests/ -v
 
 # 구조 테스트 포함
@@ -97,7 +97,7 @@ GitHub Actions에서 `pytest tests/ -v`가 자동 실행된다.
 
 | 항목 | 이유 |
 |---|---|
-| `backtest/engine.py` 단위 테스트 | 엔진은 불변([[Rulebook]] Rule 1). 이미 검증 완료된 레거시 코드. |
+| `backtest/engine.py` 단위 테스트 | 엔진은 불변([[Rule 1|Rulebook]]). 이미 검증 완료된 레거시 코드. |
 | K8s Job 생성/실행 통합 테스트 | 클러스터 의존성. `JOB_LAUNCHER_MODE=local`로 mock 테스트. |
 | 부하/성능 테스트 | MVP 범위 초과. |
 | 브라우저 UI 테스트 (Selenium 등) | 서버 렌더링 기반이므로 API 테스트로 충분. |
@@ -110,5 +110,5 @@ GitHub Actions에서 `pytest tests/ -v`가 자동 실행된다.
 - [[CI_CD_GitOps]] — CI 파이프라인에서의 테스트 실행
 - [[App Architecture]] — Adapter Layer 구조
 - [[Reproducibility]] — 재현성 검증 playbook
-- [[Rulebook]] — Rule 1 (엔진 불변), Rule 5 (Matplotlib Agg)
+- [[Rule 1|Rulebook]] (엔진 불변), [[Rule 5|Rulebook]] (Matplotlib Agg)
 - [[Design Principles]] — 아키텍처 원칙

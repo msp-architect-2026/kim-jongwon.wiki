@@ -83,8 +83,8 @@
 
 ## UX 설계 원칙
 
-- 서버 렌더링 차트 (Matplotlib Agg → Base64, [[Rulebook]] Rule 5)
-- Disk write 없음 (완전 Stateless, [[Rulebook]] Rule 4)
+- 서버 렌더링 차트 (Matplotlib Agg → Base64, [[Rule 5|Rulebook]])
+- Disk write 없음 (완전 Stateless, [[Rule 4|Rulebook]])
 - 입력 검증 실패 → 400 user_error
 - 시스템 오류 → 500 system_error
 - 모든 차트에서 `plt.close(fig)` 호출 (메모리 누수 방지)
