@@ -10,7 +10,7 @@
 
 ## Dashboard
 
-![Dashboard Hero](images/01_dashboard_hero.png)
+[![Dashboard Hero](images/01_dashboard_hero.png)](images/01_dashboard_hero.png)
 
 - 전략 선택 (rule_type: RSI, MACD, RSI+MACD)
 - 파라미터 입력 (initial_capital, fee_rate, position_size 등)
@@ -22,7 +22,7 @@
 ## 분석 결과 (5 Tabs)
 
 ### Tab 1: KPI (Stats)
-![Stats KPI](images/02_ui_stats_kpi.png)
+[![Stats KPI](images/02_ui_stats_kpi.png)](images/02_ui_stats_kpi.png)
 
 - Total Return (%)
 - Sharpe Ratio
@@ -32,22 +32,22 @@
 ---
 
 ### Tab 2: Equity Curve
-![Equity Curve](images/03_ui_equity_curve.png)
+[![Equity Curve](images/03_ui_equity_curve.png)](images/03_ui_equity_curve.png)
 
 시간에 따른 자산 가치 변화
 
 ---
 
 ### Tab 3: Drawdown Curve
-![Drawdown Curve](images/04_ui_drawdown_curve.png)
+[![Drawdown Curve](images/04_ui_drawdown_curve.png)](images/04_ui_drawdown_curve.png)
 
 전고점 대비 하락률 시각화
 
 ---
 
 ### Tab 4: Portfolio Analysis
-![Portfolio Analysis](images/05_ui_portfolio_analysis.png)
-![Cumulative Return](images/06_ui_cumulative_return.png)
+[![Portfolio Analysis](images/05_ui_portfolio_analysis.png)](images/05_ui_portfolio_analysis.png)
+[![Cumulative Return](images/06_ui_cumulative_return.png)](images/06_ui_cumulative_return.png)
 
 - Orders (Buy/Sell markers on price chart)
 - Trade PnL (%) scatter
@@ -56,7 +56,7 @@
 ---
 
 ### Tab 5: Trades
-![Trades Table](images/07_ui_trades_table.png)
+[![Trades Table](images/07_ui_trades_table.png)](images/07_ui_trades_table.png)
 
 ---
 
