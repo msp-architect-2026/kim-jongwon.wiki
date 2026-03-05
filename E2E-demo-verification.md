@@ -3,7 +3,7 @@
 ## 1. Purpose
 
 이 문서는 백테스팅 플랫폼의 전체 파이프라인을 end-to-end로 실행한 결과를 기록하고,
-[[Rulebook|Rule 8]](Observability) 준수 여부를 실제 `run_id`를 통해 검증합니다.
+[[Rulebook]] Rule 8 (Observability) 준수 여부를 실제 `run_id`를 통해 검증합니다.
 
 검증 대상 흐름:
 
@@ -28,6 +28,8 @@ kubectl port-forward -n stock-backtest svc/web 8080:80 &
 bash scripts/demo.sh
 ```
 
+> **port-forward가 실패하면?** → [트러블슈팅 가이드](Runbook-Troubleshooting#issue-port-forward-address-in-use) 참고 (`address already in use` 해결)
+
 ### Cluster Snapshot
 
 ![k9s pods snapshot](images/demo/04_k9s_pods_jobs.png)
@@ -37,12 +39,16 @@ bash scripts/demo.sh
 ### Ingress 경로 (선택)
 
 ```bash
-# ingress-nginx-controller를 통한 접근
-kubectl port-forward -n ingress-nginx svc/ingress-nginx-controller 8080:80 &
+# ingress-nginx-controller를 통한 접근 (Quick Start와 포트 충돌 방지를 위해 8081 사용)
+kubectl port-forward -n ingress-nginx svc/ingress-nginx-controller 8081:80 &
 
 # HOST_HEADER로 가상 호스트 지정
-HOST_HEADER=stock-backtest.local bash scripts/demo.sh
+HOST_HEADER=stock-backtest.local BASE_URL=http://localhost:8081 bash scripts/demo.sh
 ```
+
+> **port-forward가 `address already in use`로 실패하면?** → 기존 port-forward 프로세스를 종료하거나 다른 포트를 사용하세요. 상세 절차: [Port-Forward 트러블슈팅](Runbook-Troubleshooting#issue-port-forward-address-in-use)
+>
+> **Ingress 경로로 404가 반환되면?** → [트러블슈팅 가이드](Runbook-Troubleshooting#issue-ingress-404-host-header) 참고 (Host 헤더 불일치 해결)
 
 ---
 
@@ -109,6 +115,8 @@ PENDING → RUNNING → SUCCEEDED
 ![mysql row evidence](images/demo/03_mysql_row_evidence.png)
 
 > DB row 증거: run_id, status, timestamps 확인. 자격증명은 표시되지 않습니다.
+
+> **MySQL root 로그인이 거부되면?** → [트러블슈팅 가이드](Runbook-Troubleshooting#issue-mysql-root-access-denied) 참고. PVC 초기화 이슈일 수 있으며, `web-secret`의 App 자격증명(`DB_USER`/`DB_PASSWORD`)으로 검증 가능합니다.
 
 각 컬럼의 상세 정의는 [[ERD-Data Model]]을 참고하세요.
 
