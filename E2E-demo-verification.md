@@ -1,7 +1,5 @@
 # E2E 데모 검증 (E2E Demo Verification)
 
-← [[Home]] | [[Testing Strategy]] | [[Execution Lifecycle]] | [[Runbook-Troubleshooting]] | [[Rulebook]]
-
 ## 1. Purpose
 
 이 문서는 백테스팅 플랫폼의 전체 파이프라인을 end-to-end로 실행한 결과를 기록하고,
@@ -30,6 +28,12 @@ kubectl port-forward -n stock-backtest svc/web 8080:80 &
 bash scripts/demo.sh
 ```
 
+### Cluster Snapshot
+
+![k9s pods snapshot](images/demo/04_k9s_pods_jobs.png)
+
+> k9s로 확인한 Pod 상태. (Worker Job은 실행 완료 후 자동 삭제(Clean-up)된 상태입니다.)
+
 ### Ingress 경로 (선택)
 
 ```bash
@@ -49,15 +53,16 @@ HOST_HEADER=stock-backtest.local bash scripts/demo.sh
 아래 커맨드에서 사용할 변수를 먼저 설정합니다. `<paste-run-id>`에 실제 run_id를 붙여넣으세요.
 
 ```bash
-RUN_ID=<paste-run-id>
+RUN_ID=4eafa4ca-efe4-41a4-a06e-eecb5880527f
 RUN_ID_SHORT=${RUN_ID:0:8}
 ```
 
-> 아래 예시는 `RUN_ID=92362869-d710-4e44-a734-9ebcee111b27` 기준입니다.
+> 아래 예시는 `RUN_ID=4eafa4ca-efe4-41a4-a06e-eecb5880527f` 기준입니다.
 
 | 항목 | 값 |
 |---|---|
-| **run_id** | `92362869-d710-4e44-a734-9ebcee111b27` |
+| **run_id** | `4eafa4ca-efe4-41a4-a06e-eecb5880527f` |
+| **run_id_short** | `4eafa4ca` |
 | **status** | `SUCCEEDED` |
 | **ticker** | `AAPL.csv` |
 | **rule_type** | `RSI` |
@@ -71,6 +76,10 @@ RUN_ID_SHORT=${RUN_ID:0:8}
 | total_return_pct | -0.5574 |
 | sharpe_ratio | 0.1096 |
 | max_drawdown_pct | 25.8800 |
+
+![demo.sh success output](images/demo/01_demo_sh_succeeded.png)
+
+> demo.sh 성공 출력 (run_id, 상태 전이, metrics 확인).
 
 DB 자격증명은 K8s Secret(`web-secret`)에서 자동으로 읽어와 사용되었으며, 스크립트 출력에 노출되지 않았습니다.
 
@@ -89,13 +98,17 @@ PENDING → RUNNING → SUCCEEDED
 
 | Timestamp | Value (UTC) | Meaning |
 |---|---|---|
-| `created_at` | `2026-03-04 05:18:23` | Web이 `PENDING` 상태로 DB에 insert |
-| `started_at` | `2026-03-04 05:18:24` | Worker가 `RUNNING`으로 전이 |
-| `completed_at` | `2026-03-04 05:18:24` | Worker가 실행 완료 후 `SUCCEEDED`로 전이, 결과 persist |
+| `created_at` | `2026-03-05 01:13:35` | Web이 `PENDING` 상태로 DB에 insert |
+| `started_at` | `2026-03-05 01:13:38` | Worker가 `RUNNING`으로 전이 |
+| `completed_at` | `2026-03-05 01:13:38` | Worker가 실행 완료 후 `SUCCEEDED`로 전이, 결과 persist |
 
 - `created_at` → Web이 `run_id`를 발급하고 `PENDING` row를 insert한 시점
 - `started_at` → Worker Pod가 시작되어 `RUNNING`으로 상태를 전이한 시점
 - `completed_at` + `status=SUCCEEDED` → Worker가 엔진 실행을 완료하고 결과를 MySQL에 persist한 시점
+
+![mysql row evidence](images/demo/03_mysql_row_evidence.png)
+
+> DB row 증거: run_id, status, timestamps 확인. 자격증명은 표시되지 않습니다.
 
 각 컬럼의 상세 정의는 [[ERD-Data Model]]을 참고하세요.
 
@@ -111,6 +124,10 @@ PENDING → RUNNING → SUCCEEDED
 ```bash
 kubectl logs -n stock-backtest -l app=web --tail=200 | grep "$RUN_ID"
 ```
+
+![web logs trace by run_id](images/demo/02_web_logs_run_id.png)
+
+> Web 로그에서 run_id로 추적한 결과.
 
 ### Worker Job 로그 확인
 
