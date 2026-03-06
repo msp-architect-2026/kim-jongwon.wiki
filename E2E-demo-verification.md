@@ -112,11 +112,15 @@ User submits request from Web UI
 kubectl port-forward -n ingress-nginx svc/ingress-nginx-controller 8081:80
 ```
 
+![Ingress port-forward](images/demo2/01_port_forward_ingress.png)
+
 **터미널 2**
 
 ```bash
 kubectl get pods -n stock-backtest -w
 ```
+
+![Worker lifecycle](images/demo2/02_k8s_worker_lifecycle.png)
 
 **터미널 3**
 
@@ -129,14 +133,14 @@ kubectl logs -n stock-backtest -l app=web -f
 ```bash
 k9s -n stock-backtest
 ```
-> 📷 데모 스크린샷 추가 예정
+
 
 ### Step 2 — Web UI 접속
 
 아래 URL을 브라우저에서 열어 Web UI에 접속합니다.
 
 접속 URL: http://stock-backtest.local:8081/
-> 📷 데모 스크린샷 추가 예정
+
 
 ### Step 3 — Web UI에서 백테스트 실행
 
@@ -147,7 +151,7 @@ k9s -n stock-backtest
 * 날짜 범위 예시 `2020-01-01` → `2024-12-31`
 
 "EXECUTE BACKTEST" 버튼을 클릭합니다.
-> 📷 데모 스크린샷 추가 예정
+
 
 ### Step 4 — UI에서 run_id 확인
 
@@ -155,7 +159,7 @@ k9s -n stock-backtest
 예시: `RUN b0ae43a1`
 이 값은 전체 UUID의 앞 8자리를 의미합니다.
 
-> 📷 데모 스크린샷 추가 예정
+![Web UI backtest result](images/demo2/03_web_ui_backtest_result.png)
 
 ### Step 5 — 전체 run_id 조회
 
@@ -175,13 +179,14 @@ RUN_ID=<full-run-id>
 RUN_ID_SHORT=${RUN_ID:0:8}
 ```
 
+![Web logs run_id trace](images/demo2/04_web_logs_run_id_trace.png)
+
 ### Step 6 — Kubernetes Job 실행 확인
 
 ```bash
 kubectl get jobs -n stock-backtest
 ```
 예상되는 Job 이름 패턴: `worker-$RUN_ID_SHORT`
-> 📷 데모 스크린샷 추가 예정
 
 ### Step 7 — Worker 로그 확인
 
@@ -199,8 +204,26 @@ kubectl logs -n stock-backtest job/worker-$RUN_ID_SHORT --tail=200
 * Number of Trades
 
 ### Step 9 — Database 기록 확인
-아래 Verification 섹션에 설명된 MySQL 절차를 사용하여
+`secret.yaml`에서 설정한 MySQL 사용자 계정을 사용하여
 `backtest_results` 테이블에 결과가 저장되었는지 확인합니다.
+
+```bash
+# secret.yaml에서 설정한 DB 사용자 정보
+export DB_USER="실제유저이름"
+export DB_PASSWORD="실제비밀번호"
+
+# MySQL Pod 이름 조회
+MYSQL_POD=$(kubectl get pods -n stock-backtest -l app=mysql \
+  --field-selector=status.phase=Running \
+  -o jsonpath='{.items[0].metadata.name}')
+
+# MySQL 쿼리 실행 (보안 경고 없이 실행)
+kubectl exec -n stock-backtest $MYSQL_POD -- \
+  env MYSQL_PWD="$DB_PASSWORD" mysql -u "$DB_USER" stock_backtest \
+  -e "SELECT run_id, status FROM backtest_results ORDER BY created_at DESC LIMIT 1;"
+```
+
+![MySQL result row](images/demo2/05_mysql_result_row.png)
 
 ### Step 10 — Rule 8 Observability 확인
 동일한 run_id가 다음 위치에서 확인되어야 합니다.
