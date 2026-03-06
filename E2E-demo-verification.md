@@ -20,6 +20,39 @@ User Request → Web (PENDING insert) → K8s Job (Worker) → MySQL Persistence
 
 > **Info:** `scripts/demo.sh`는 `web-secret`에서 DB 자격증명을 안전하게 읽어와 백테스트를 제출하고 `/status/<run_id>`를 폴링한 뒤 결과/로그 검증을 자동화하는 스크립트입니다.
 
+### 수동 Web 데모 환경
+
+이 프로젝트는 자동화된 `scripts/demo.sh` 검증 방식 외에도 Web UI를 통한 수동 데모 실행 경로를 제공합니다.
+데모를 시작하기 전에 아래의 세 개의 터미널을 준비합니다.
+
+**터미널 1 — ingress port-forward**
+```bash
+kubectl port-forward -n ingress-nginx svc/ingress-nginx-controller 8081:80
+```
+
+**터미널 2 — Kubernetes resource monitoring**
+```bash
+kubectl get pods -n stock-backtest -w
+```
+
+**터미널 3 — Web application logs**
+```bash
+kubectl logs -n stock-backtest -l app=web -f
+```
+
+**선택 사항 — 클러스터 뷰어 (권장)**
+```bash
+k9s -n stock-backtest
+```
+
+다음 Ingress URL을 사용하여 Web UI에 접속합니다.
+
+접속 URL: http://stock-backtest.local:8081/
+
+> **주의**
+> 위의 Host 기반 URL을 사용하여 애플리케이션에 접속합니다.
+> 라이브 데모에서는 `127.0.0.1`을 사용하지 마십시오.
+
 ### Quick Start (권장)
 
 ```bash
@@ -54,7 +87,130 @@ HOST_HEADER=stock-backtest.local BASE_URL=http://localhost:8081 bash scripts/dem
 
 ---
 
-## 3. Example Successful Run
+## 3. Manual Web Demo Procedure
+
+이 절차는 Web UI에서 백테스트 요청을 실행하면 Kubernetes Job이 생성되고 Worker가 실행된 뒤 결과가 MySQL에 저장되는 전체 흐름을 시연하기 위한 데모입니다.
+
+`scripts/demo.sh` 기반 자동 검증 절차는 변경되지 않았으며, 아래 섹션에서 그대로 문서화되어 있습니다.
+
+전체 실행 흐름은 다음과 같습니다.
+
+```
+User submits request from Web UI
+→ Web issues run_id
+→ Kubernetes Job is created
+→ Worker executes backtest engine
+→ Results persist to MySQL
+→ Observability verified via run_id
+```
+
+### Step 1 — 터미널 준비
+
+**터미널 1**
+
+```bash
+kubectl port-forward -n ingress-nginx svc/ingress-nginx-controller 8081:80
+```
+
+**터미널 2**
+
+```bash
+kubectl get pods -n stock-backtest -w
+```
+
+**터미널 3**
+
+```bash
+kubectl logs -n stock-backtest -l app=web -f
+```
+
+**선택 사항 — 클러스터 뷰어**
+
+```bash
+k9s -n stock-backtest
+```
+> 📷 데모 스크린샷 추가 예정
+
+### Step 2 — Web UI 접속
+
+아래 URL을 브라우저에서 열어 Web UI에 접속합니다.
+
+접속 URL: http://stock-backtest.local:8081/
+> 📷 데모 스크린샷 추가 예정
+
+### Step 3 — Web UI에서 백테스트 실행
+
+**예시 설정**
+* 종목: `AAPL.csv`
+* 전략: `RSI`
+* 파라미터: `period = 14`, `oversold = 30`, `overbought = 70`
+* 날짜 범위 예시 `2020-01-01` → `2024-12-31`
+
+"EXECUTE BACKTEST" 버튼을 클릭합니다.
+> 📷 데모 스크린샷 추가 예정
+
+### Step 4 — UI에서 run_id 확인
+
+대시보드에는 run_id의 앞 8자리가 표시됩니다.
+예시: `RUN b0ae43a1`
+이 값은 전체 UUID의 앞 8자리를 의미합니다.
+
+> 📷 데모 스크린샷 추가 예정
+
+### Step 5 — 전체 run_id 조회
+
+짧은 run_id를 이용해 Web 로그에서 전체 UUID를 찾습니다.
+
+```bash
+kubectl logs -n stock-backtest -l app=web --tail=200 | grep b0ae43a1
+```
+예시 출력:
+```text
+4eafa4ca-efe4-41a4-a06e-eecb5880527f
+```
+
+**환경 변수 설정:**
+```bash
+RUN_ID=<full-run-id>
+RUN_ID_SHORT=${RUN_ID:0:8}
+```
+
+### Step 6 — Kubernetes Job 실행 확인
+
+```bash
+kubectl get jobs -n stock-backtest
+```
+예상되는 Job 이름 패턴: `worker-$RUN_ID_SHORT`
+> 📷 데모 스크린샷 추가 예정
+
+### Step 7 — Worker 로그 확인
+
+```bash
+kubectl logs -n stock-backtest job/worker-$RUN_ID_SHORT --tail=200
+```
+
+### Step 8 — Web UI 결과 확인
+
+대시보드에는 저장된 결과로부터 계산된 메트릭이 표시됩니다.
+표시되는 주요 메트릭:
+* Total Return
+* Sharpe Ratio
+* Max Drawdown
+* Number of Trades
+
+### Step 9 — Database 기록 확인
+아래 Verification 섹션에 설명된 MySQL 절차를 사용하여
+`backtest_results` 테이블에 결과가 저장되었는지 확인합니다.
+
+### Step 10 — Rule 8 Observability 확인
+동일한 run_id가 다음 위치에서 확인되어야 합니다.
+1. Web logs
+2. Worker logs
+3. MySQL records
+
+---
+
+## 4. Example Successful Run
 
 ### run_id 변수 설정 (복붙용)
 
@@ -93,7 +249,7 @@ DB 자격증명은 K8s Secret(`web-secret`)에서 자동으로 읽어와 사용�
 
 ---
 
-## 4. State Transition Verification
+## 5. State Transition Verification
 
 Run이 올바른 [[상태 머신|Execution Lifecycle]]을 따랐는지 검증합니다.
 상태 전이는 단방향(forward-only)입니다.
@@ -124,7 +280,7 @@ PENDING → RUNNING → SUCCEEDED
 
 ---
 
-## 5. Observability Verification (Rule 8)
+## 6. Observability Verification (Rule 8)
 
 [[Rule 8|Rulebook]]은 모든 로그에 `[run_id=...]`를 포함하고, stdout/stderr로만 출력할 것을 요구합니다.
 아래 명령으로 동일한 `run_id`가 Web, Worker, DB 전 구간에서 추적 가능한지 확인합니다.
@@ -201,7 +357,7 @@ kubectl exec -n $NAMESPACE $MYSQL_POD -- \
 
 ---
 
-## 6. Result
+## 7. Result
 
 | 검증 항목 | 결과 |
 |---|---|
