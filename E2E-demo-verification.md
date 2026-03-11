@@ -5,6 +5,8 @@
 이 문서는 백테스팅 플랫폼의 전체 파이프라인을 end-to-end로 실행한 결과를 기록하고,
 [[Rule 8|Rulebook]] (Observability) 준수 여부를 실제 `run_id`를 통해 검증합니다.
 
+> Prometheus 메트릭 & Grafana 대시보드 상세 → [[Observability]]
+
 검증 대상 흐름:
 
 ```
@@ -226,10 +228,88 @@ kubectl exec -n stock-backtest $MYSQL_POD -- \
 ![MySQL result row](images/demo2/05_mysql_result_row.png)
 
 ### Step 10 — Rule 8 Observability 확인
-동일한 run_id가 다음 위치에서 확인되어야 합니다.
-1. Web logs
-2. Worker logs
-3. MySQL records
+
+Steps 5–9에서 동일한 `run_id`가 Web 로그, Worker 로그, MySQL 레코드에서 확인되었습니다.
+이 단계에서는 Prometheus/Grafana를 통해 **메트릭 기반 관측성**까지 검증합니다.
+
+> 스크린샷 및 상세 증거는 [Section 6 — Observability Verification](#6-observability-verification-rule-8)에 기록합니다.
+
+#### 10-1. Prometheus port-forward
+
+```bash
+kubectl port-forward svc/kube-prometheus-stack-prometheus 9090:9090 -n monitoring
+```
+
+Prometheus UI를 로컬에서 접근할 수 있도록 포트를 연결합니다.
+
+#### 10-2. Prometheus Targets 확인
+
+브라우저에서 http://localhost:9090 을 열고 **Status → Targets** 로 이동합니다.
+
+다음 scrape target이 표시되는지 확인합니다.
+
+| Target | 기대 상태 |
+|---|---|
+| `serviceMonitor/stock-backtest/web` | **UP** |
+
+UP 상태는 ServiceMonitor 기반 scraping이 정상 동작함을 의미합니다.
+
+#### 10-3. Prometheus 쿼리 검증
+
+**Graph** 탭에서 아래 PromQL 쿼리를 실행합니다. 백테스트 실행 후 값이 증가해야 합니다.
+
+```promql
+rate(http_requests_total[5m])
+```
+```promql
+rate(backtest_requests_total[5m])
+```
+```promql
+rate(job_launch_success_total[5m])
+```
+
+Prometheus 메트릭은 시스템의 **집계된 실행 동작**을 반영합니다.
+`run_id`는 카디널리티 제한으로 인해 메트릭 label로 사용되지 않으며,
+개별 요청 추적은 로그와 DB에서 수행합니다.
+
+#### 10-4. Grafana port-forward
+
+```bash
+kubectl port-forward svc/kube-prometheus-stack-grafana 3000:80 -n monitoring
+```
+
+#### 10-5. Grafana 대시보드 확인
+
+브라우저에서 http://localhost:3000 을 열고 **Platform Observability Overview** 대시보드를 엽니다.
+
+백테스트 실행 후 아래 패널 값이 갱신되는지 확인합니다.
+
+| 패널 | 기대 동작 |
+|---|---|
+| HTTP Request Rate | 요청 빈도 그래프 증가 |
+| Backtest Submissions | `accepted` outcome 증가 |
+| Job Launch Outcomes | Success 라인 증가 |
+| Successful Launches | 최근 5분 카운트 ≥ 1 |
+| Failed Launches | 정상 시 0 |
+| Job Launch Success Rate | ≥ 95% (SLO 목표) |
+
+Worker Job 완료 후 약 15–30초 이내에 패널이 반영됩니다 (scrape interval: 15s).
+
+#### 10-6. 최종 Observability 검증 기준
+
+**Rule 8 Observability는 동일한 `run_id`가 다음 전 구간에서 추적 가능할 때 충족됩니다.**
+
+| 채널 | 검증 방법 | 역할 |
+|---|---|---|
+| Web 로그 | `kubectl logs -l app=web \| grep $RUN_ID` | 요청 수신 → Job 생성 추적 |
+| Worker 로그 | `kubectl logs job/worker-$RUN_ID_SHORT` | 엔진 실행 → 결과 저장 추적 |
+| MySQL 레코드 | `backtest_results` 테이블 조회 | 상태 전이 + 결과 persist 확인 |
+| Prometheus 메트릭 | PromQL 쿼리 실행 | 시스템 수준 실행 동작 검증 |
+| Grafana 대시보드 | 패널 값 갱신 확인 | 메트릭 시각화 검증 |
+
+Prometheus/Grafana는 **시스템 동작**을 검증하고,
+로그와 DB는 **개별 `run_id` 추적**을 검증합니다.
+두 계층이 모두 확인되면 Rule 8 end-to-end 관측성이 충족된 것입니다.
 
 ---
 

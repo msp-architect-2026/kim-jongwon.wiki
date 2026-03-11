@@ -65,6 +65,8 @@
   - 아키텍처 단순성을 위해 무거운 Sidecar 패턴 대신 표준 출력 로그 스트리밍 활용
   - Prometheus/Grafana는 Phase 5 optional (마감 필수 요건 아님)
 
+> Prometheus + Grafana 메트릭 스택 상세 → [[Observability]]
+
 ---
 
 ## 3. Execution Flow (Detailed)
@@ -155,5 +157,6 @@ flowchart LR
 
 - [[App Architecture]] — 애플리케이션 계층 구조, 모듈 의존 방향
 - [[Security Model]] — RBAC, Secret 관리, Network Egress 통합
+- [[Observability]] — Prometheus 메트릭, Grafana 대시보드
 - [[CI_CD_GitOps]] — 배포 파이프라인 상세
 - [[Execution Lifecycle]] — 실행 흐름 및 상태 머신

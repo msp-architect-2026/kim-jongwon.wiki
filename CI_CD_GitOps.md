@@ -58,9 +58,10 @@ ghcr.io/<owner>/stock-backtest:3f8a1c2
 - `k8s/web-deployment.yaml`의 image tag를 새 SHA로 업데이트
 - main 브랜치에 commit (또는 PR 생성 후 merge)
 
-**Note:** Web과 Worker가 동일한 Docker 이미지를 사용하는 경우,
+**Note**: Web과 Worker가 동일한 Docker 이미지를 사용하는 경우,
 `k8s/worker-job-template.yaml`의 image tag도 동일한 CI step에서 함께 업데이트한다.
 Web은 Job 생성 시 template의 image 필드를 참조하므로, 두 매니페스트의 태그 동기화가 필수다.
+
 ---
 
 ## 3. Image Tag Strategy
@@ -140,3 +141,4 @@ CI commit 단계를 제거하지만 Argo CD 확장 의존성이 추가되므로,
 - [[Security Model]] — 이미지 공급망 및 Secret 관리
 - [[Testing Strategy]] — CI에서의 테스트 실행
 - [[ADR-Design Decisions]] — ADR-005 (Immutable Image Tags)
+- [[Observability]] — 배포 후 메트릭 검증, Grafana 대시보드

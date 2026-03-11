@@ -14,7 +14,7 @@ Kubernetes Job 기반 비동기 아키텍처 + GitOps로 모더니제이션한 �
 | Phase 3 | Web → K8s Job Orchestration | ✅ Completed |
 | Phase 4 | Automation & GitOps (CI/CD) | ✅ Completed |
 | Phase 5 | Observability Verification & Demo | ✅ Completed |
-| Phase 6 | Documentation & Retrospective | 🚧 In Progress |
+| Phase 6 | Documentation & Retrospective | ✅ Completed |
 
 ---
 
@@ -92,6 +92,7 @@ flowchart TB
 ### Delivery & Ops
 - [[CI_CD_GitOps]] — CI 파이프라인, GitOps 전략, Image Tag Strategy
 - [[Rollback Runbook]] — Git 기반 롤백 절차, 검증 체크리스트, 실제 장애 사례
+- [[Observability]] — Prometheus 메트릭, Grafana 대시보드, /metrics 엔드포인트
 - [[배포 & 셋업 가이드|Deployment-and-Setup-Guide]] — 환경 구축, K8s 배포 절차, DB 초기화
 - [[Runbook-Troubleshooting]] — run_id 기반 장애 추적, 시나리오별 대응
 

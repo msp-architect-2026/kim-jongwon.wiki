@@ -7,6 +7,7 @@
 > 환경 구축/초기화 절차는 [Deployment & Setup Guide](Deployment-and-Setup-Guide) 참고
 > 실행 상태 머신 및 오류 분류 → [[Execution Lifecycle]]
 > 설계 원칙 (Observability) → [[Design Principles]]
+> Prometheus 메트릭 & Grafana 대시보드 → [[Observability]]
 
 ---
 
@@ -452,6 +453,7 @@ curl -sS http://localhost:8080/health
 
 - [[Execution Lifecycle]] — 상태 머신, Failure 분류
 - [[Design Principles]] — Observability 원칙 (Principle 4)
+- [[Observability]] — Prometheus 메트릭, Grafana 대시보드, Gunicorn 트러블슈팅
 - [[Rollback Runbook]] — 상세 롤백 절차, 검증 체크리스트, 실제 장애 사례
 - [[Security Model]] — RBAC 및 namespace 격리
 - [[CI_CD_GitOps]] — 배포 전략 및 롤백 요약

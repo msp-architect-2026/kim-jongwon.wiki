@@ -56,6 +56,7 @@
 | **Trade-off** | 로그 볼륨이 증가하지만, 장애 원인 분석(triage) 시간을 극적으로 단축한다. |
 
 > run_id 기반 장애 추적 절차 → [[Runbook-Troubleshooting]]
+> Prometheus 메트릭 & Grafana 대시보드 → [[Observability]]
 
 ---
 
