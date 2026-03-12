@@ -144,8 +144,8 @@ Git commit SHA (short, 7자리)를 이미지 태그로 사용. `latest` 태그�
 - 태그가 사람이 읽기 어려움 (`3f8a1c2` vs `v2.1.0`)
 - 이미지 레지스트리에 태그 수가 빠르게 증가 (정리 정책 필요)
 
-> CI/CD 파이프라인 → [[CI_CD_GitOps]]
-> 재현성에서의 image_tag 역할 → [[Reproducibility]]
+- CI/CD 파이프라인 → [[CI_CD_GitOps]]
+- 재현성에서의 image_tag 역할 → [[Reproducibility]]
 
 ---
 
@@ -204,8 +204,8 @@ Production은 MySQL 8.0 (K8s StatefulSet). 로컬 개발은 SQLite (Strategy pre
 - SQLite 대비 초기 설정 비용 증가
 - 로컬 개발과 production DB 엔진이 다르므로 ORM 호환성에 주의 필요
 
-> 데이터 모델 → [[ERD-Data Model]]
-> MySQL = Source of Truth 원칙 → [[Design Principles]]
+- 데이터 모델 → [[ERD-Data Model]]
+- MySQL = Source of Truth 원칙 → [[Design Principles]]
 
 ---
 
@@ -235,8 +235,8 @@ Raw YAML 파일을 `k8s/` 디렉터리에 직접 배치하고, Argo CD가 이를
 - Secret 값 주입에 Helm의 `--set` 같은 편의 기능을 사용할 수 없다 (CI/CD pipeline variables로 대체).
 - 커뮤니티 차트(예: MySQL Helm chart)의 best practice를 자동으로 상속받지 못한다.
 
-> 인프라 구조 → [[Infra Architecture]]
-> GitOps 전략 → [[CI_CD_GitOps]]
+- 인프라 구조 → [[Infra Architecture]]
+- GitOps 전략 → [[CI_CD_GitOps]]
 
 ---
 

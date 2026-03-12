@@ -114,8 +114,8 @@ MySQL이 모든 백테스트 결과의 **단일 진실 공급원**이다.
 K8s Job 객체의 수명과 MySQL 감사 이력은 **완전히 독립적**이다.
 Job이 삭제되어도 run_id로 전체 실행 이력을 조회할 수 있다.
 
-> ERD, 저장 경계 → [[ERD-Data Model]]
-> 저장 경계 상세 (MUST/SHOULD/MUST NOT) → [[Reproducibility]]
+- ERD, 저장 경계 → [[ERD-Data Model]]
+- 저장 경계 상세 (MUST/SHOULD/MUST NOT) → [[Reproducibility]]
 
 ### 4.4 Observability Layer
 
@@ -145,8 +145,8 @@ Argo CD (CD): k8s/ 디렉터리 감시 → auto-sync → Rolling Update
 - Immutable image tags: `:<git-sha-short>` (Rule 10)
 - 롤백: git revert → main 반영 → Argo CD 자동 sync
 
-> CI 파이프라인, GitOps 전략, 롤백 절차 → [[CI_CD_GitOps]]
-> 상세 롤백 절차 → [[Rollback Runbook]]
+- CI 파이프라인, GitOps 전략, 롤백 절차 → [[CI_CD_GitOps]]
+- 상세 롤백 절차 → [[Rollback Runbook]]
 
 ---
 
@@ -161,8 +161,8 @@ Argo CD (CD): k8s/ 디렉터리 감시 → auto-sync → Rolling Update
 | **run_id Tracing** | 모든 로그에 `[run_id=<UUID>]` 포함 | 분산 환경 디버깅 불가 |
 | **Reproducibility** | 동일 입력 → 동일 출력 (4개 식별자) | 결과 신뢰성 상실 |
 
-> 8가지 설계 원칙 상세 → [[Design Principles]]
-> 8개 ADR (의사결정 기록) → [[ADR-Design Decisions]]
+- 8가지 설계 원칙 상세 → [[Design Principles]]
+- 8개 ADR (의사결정 기록) → [[ADR-Design Decisions]]
 
 ---
 

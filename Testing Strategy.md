@@ -2,8 +2,8 @@
 
 이 문서는 프로젝트의 테스트 전략, 범위, 실행 방법을 정의한다.
 
-> 설계 원칙 → [[Design Principles]]
-> CI 파이프라인 → [[CI_CD_GitOps]]
+- 설계 원칙 → [[Design Principles]]
+- CI 파이프라인 → [[CI_CD_GitOps]]
 
 ---
 

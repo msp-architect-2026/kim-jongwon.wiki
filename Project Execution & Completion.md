@@ -26,9 +26,9 @@
 | **GitOps 배포 (Argo CD)** | Git이 인프라의 단일 진실 공급원. 선언형 매니페스트로 drift 자동 복구, 롤백은 Git revert로 완료 |
 | **관측성 + 재현성** | `run_id` 기반 전 구간 추적, 4개 재현성 식별자(`data_hash`, `rule_type`+`params`, `engine_version`, `image_tag`)로 동일 입력 = 동일 출력 보장 |
 
-> 설계 원칙 상세 → [[Design Principles]]
-> 의사결정 기록 (8개 ADR) → [[ADR-Design Decisions]]
-> 통합 아키텍처 개요 → [[Final Architecture]]
+- 설계 원칙 상세 → [[Design Principles]]
+- 의사결정 기록 (8개 ADR) → [[ADR-Design Decisions]]
+- 통합 아키텍처 개요 → [[Final Architecture]]
 
 ---
 
@@ -59,9 +59,9 @@ User Request → Web (입력 검증, PENDING insert) → K8s Job 생성
 
 상태 머신은 `PENDING → RUNNING → SUCCEEDED/FAILED` 단방향 전이를 따른다.
 
-> 실행 라이프사이클 상세 → [[Execution Lifecycle]]
-> 배포 절차 및 환경 구축 → [[Deployment-and-Setup-Guide]]
-> 장애 대응 런북 → [[Runbook-Troubleshooting]]
+- 실행 라이프사이클 상세 → [[Execution Lifecycle]]
+- 배포 절차 및 환경 구축 → [[Deployment-and-Setup-Guide]]
+- 장애 대응 런북 → [[Runbook-Troubleshooting]]
 
 ---
 
@@ -111,11 +111,11 @@ User Request → Web (입력 검증, PENDING insert) → K8s Job 생성
 
 `backtest_results` 테이블은 17개 컬럼으로 구성되며, 실행 상태(`status`), 재현성 식별자(`data_hash`, `image_tag`), 정규 데이터(`equity_curve_json`, `trades_json`, `metrics_json`), UTC 타임스탬프(`created_at`, `started_at`, `completed_at`)를 포함한다.
 
-> 인프라 아키텍처 → [[Infra Architecture]]
-> 애플리케이션 아키텍처 → [[App Architecture]]
-> 통합 아키텍처 → [[Final Architecture]]
-> 데이터 모델 → [[ERD-Data Model]]
-> 재현성 체계 → [[Reproducibility]]
+- 인프라 아키텍처 → [[Infra Architecture]]
+- 애플리케이션 아키텍처 → [[App Architecture]]
+- 통합 아키텍처 → [[Final Architecture]]
+- 데이터 모델 → [[ERD-Data Model]]
+- 재현성 체계 → [[Reproducibility]]
 
 ---
 
@@ -157,8 +157,8 @@ User Request → Web (입력 검증, PENDING insert) → K8s Job 생성
 - **OpenTelemetry**: 분산 트레이싱으로 Web → Worker → DB 구간 latency 프로파일링
 - **Sealed Secrets / External Secrets Operator**: GitOps 호환 시크릿 관리 강화
 
-> 의사결정 기록 → [[ADR-Design Decisions]]
-> 트러블슈팅 시나리오 → [[Runbook-Troubleshooting]]
+- 의사결정 기록 → [[ADR-Design Decisions]]
+- 트러블슈팅 시나리오 → [[Runbook-Troubleshooting]]
 
 ---
 

@@ -4,10 +4,10 @@
 
 운영 중 발생 가능한 장애 상황에 대해 확인 절차 및 해결 단계를 정리한다.
 
-> 환경 구축/초기화 절차는 [Deployment & Setup Guide](Deployment-and-Setup-Guide) 참고
-> 실행 상태 머신 및 오류 분류 → [[Execution Lifecycle]]
-> 설계 원칙 (Observability) → [[Design Principles]]
-> Prometheus 메트릭 & Grafana 대시보드 → [[Observability]]
+- 환경 구축/초기화 절차는 [Deployment & Setup Guide](Deployment-and-Setup-Guide) 참고
+- 실행 상태 머신 및 오류 분류 → [[Execution Lifecycle]]
+- 설계 원칙 (Observability) → [[Design Principles]]
+- Prometheus 메트릭 & Grafana 대시보드 → [[Observability]]
 
 ---
 
@@ -295,8 +295,8 @@ spec:
 - `INTERVAL 30 MINUTE` — 정상 Job 생성 시간(~수십 초)을 충분히 초과하는 값으로 설정
 - 오탐(false positive) 방지를 위해 보수적 임계값 사용
 
-> 상태 머신 규칙 → [[Execution Lifecycle]]
-> PENDING → FAILED 전이는 forward-only 원칙에 부합 (FAILED는 모든 비터미널 상태에서 도달 가능)
+- 상태 머신 규칙 → [[Execution Lifecycle]]
+- PENDING → FAILED 전이는 forward-only 원칙에 부합 (FAILED는 모든 비터미널 상태에서 도달 가능)
 
 ---
 

@@ -3,9 +3,9 @@
 이 문서는 **Web Deployment의 이미지 태그 롤백** 절차를 정의한다.
 GitOps 원칙([[CI_CD_GitOps]])에 따라 `kubectl rollout undo`가 아닌 **Git 기반 롤백**을 표준으로 한다.
 
-> 실행 상태 머신 및 Job 규격 → [[Execution Lifecycle]]
-> 증상 기반 장애 대응 → [[Runbook-Troubleshooting]]
-> 보안 정책 (Secret, RBAC) → [[Security Model]]
+- 실행 상태 머신 및 Job 규격 → [[Execution Lifecycle]]
+- 증상 기반 장애 대응 → [[Runbook-Troubleshooting]]
+- 보안 정책 (Secret, RBAC) → [[Security Model]]
 
 > **환경:** kind + ingress-nginx (WSL2), Argo CD auto-sync + self-heal + prune
 > **GitOps 원칙:** `main` 브랜치의 `k8s/` 디렉터리가 Source of Truth ([[CI_CD_GitOps]])

@@ -3,8 +3,8 @@
 이 문서는 백테스트 결과의 **재현성 보장 체계**를 정의한다.
 동일한 입력이 주어지면 반드시 동일한 출력이 생성되어야 한다.
 
-> 설계 원칙 → [[Design Principles]]
-> 이미지 태그 불변 전략 → [[CI_CD_GitOps]]
+- 설계 원칙 → [[Design Principles]]
+- 이미지 태그 불변 전략 → [[CI_CD_GitOps]]
 
 ---
 
@@ -97,8 +97,8 @@ Canonical data(equity_curve, trades)와 summary metrics만 저장하면,
 모든 파생 시각화와 곡선을 결정론적으로 재생성할 수 있다.
 이는 Adapter 패턴([[Rule 1|Rulebook]])과 일관된다.
 
-> 전체 ERD → [[ERD-Data Model]]
-> Adapter Layer 설명 → [[App Architecture]]
+- 전체 ERD → [[ERD-Data Model]]
+- Adapter Layer 설명 → [[App Architecture]]
 
 ---
 

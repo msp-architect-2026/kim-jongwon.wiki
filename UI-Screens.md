@@ -3,8 +3,8 @@
 ## 목적
 사용자가 전략 파라미터를 입력하고, 백테스트 실행 결과를 시각적으로 분석할 수 있도록 설계되었다.
 
-> API 스키마 상세 → [[API-Endpoints & Schemas]]
-> 저장 vs 파생 경계 → [[Reproducibility]]
+- API 스키마 상세 → [[API-Endpoints & Schemas]]
+- 저장 vs 파생 경계 → [[Reproducibility]]
 
 ---
 

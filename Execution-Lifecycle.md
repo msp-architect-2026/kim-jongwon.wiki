@@ -2,8 +2,8 @@
 
 이 문서는 백테스트 실행의 **상태 머신**, **K8s Job 규격**, **생명주기 정책**을 정의한다.
 
-> 설계 원칙 요약 → [[Design Principles]]
-> 장애 대응 절차 → [[Runbook-Troubleshooting]]
+- 설계 원칙 요약 → [[Design Principles]]
+- 장애 대응 절차 → [[Runbook-Troubleshooting]]
 
 ---
 

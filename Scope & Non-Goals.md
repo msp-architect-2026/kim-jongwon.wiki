@@ -3,8 +3,8 @@
 이 문서는 프로젝트의 **범위**와 **의도적으로 제외한 항목**을 정의한다.
 각 Non-Goal에는 "왜 하지 않는가"에 대한 근거가 있다.
 
-> 설계 원칙 → [[Design Principles]]
-> ADR 전체 → [[ADR-Design Decisions]]
+- 설계 원칙 → [[Design Principles]]
+- ADR 전체 → [[ADR-Design Decisions]]
 
 ---
 

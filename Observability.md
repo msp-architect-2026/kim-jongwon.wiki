@@ -2,9 +2,9 @@
 
 이 문서는 플랫폼의 관측성 스택 — 애플리케이션 메트릭, Prometheus 수집, Grafana 대시보드 — 의 구현을 기술한다.
 
-> 관측성 규칙 정의 → [[Rule 8|Rulebook]]
-> 아키텍처 원칙 (run_id 추적) → [[Design Principles]]
-> 인프라 계층 구조 (Observability Layer) → [[Infra Architecture]]
+- 관측성 규칙 정의 → [[Rule 8|Rulebook]]
+- 아키텍처 원칙 (run_id 추적) → [[Design Principles]]
+- 인프라 계층 구조 (Observability Layer) → [[Infra Architecture]]
 
 ---
 
