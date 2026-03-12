@@ -148,6 +148,8 @@ User Request → Web (입력 검증, PENDING insert) → K8s Job 생성
 - **자동 스케일링 미적용**: 현재 아키텍처는 수평 확장 친화적으로 설계되어 있다(Web은 stateless, Worker Job은 요청별 독립 실행). 그러나 HPA(Horizontal Pod Autoscaler) 기반 자동 확장은 아직 적용되지 않아, 동시 요청 급증 시 수동 개입이 필요하다.
 - **분산 트레이싱 부재**: `run_id` grep 기반 추적은 소규모에서 충분하나, Pod 수 증가 시 OpenTelemetry 도입이 필요.
 - **데이터 lifecycle 미정의**: `backtest_results` 테이블의 보존 기간, 압축, 아카이빙 정책이 미정의.
+- **외부 접근 아키텍처 (MetalLB)**: 현재는 Ingress + ClusterIP 구성으로 클러스터 내부 트래픽만 처리한다. on-prem/LAN 환경에서 외부 접근이 필요하면 MetalLB로 Ingress Controller에 LoadBalancer VIP를 부여하는 구성(`MetalLB VIP → Ingress → ClusterIP`)을 검토할 수 있으나, 로컬 단일 클러스터 환경에서 LAN 접근이 요구사항이 아니므로 채택하지 않았다.
+- **클러스터 스케일링 전략**: Control Plane HA(다중 마스터)와 Worker 노드 확장 두 가지를 검토했다. 이 플랫폼은 백테스트를 K8s Job으로 실행하므로 처리량과 격리성이 Worker 자원에 의존하며, Control Plane HA는 핵심 실행 모델 개선에 기여하지 않는다. 따라서 현재는 Control Plane 1노드 + Worker 노드 확장 가능 구성을 전제로 설계했다.
 
 ### 향후 개선 방향
 
