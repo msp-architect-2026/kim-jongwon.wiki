@@ -35,6 +35,11 @@ Kubernetes Job 기반 비동기 아키텍처 + GitOps로 모더니제이션한 �
 
 ---
 
+## Project Summary
+- [[프로젝트 수행 및 완성|Project Execution & Completion]] — 설계, 구현, 검증, 완성 과정 요약
+
+---
+
 ## Start Here
 
 | 문서 | 내용 |

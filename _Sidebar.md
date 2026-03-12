@@ -1,5 +1,8 @@
 ## Wiki Navigation
 
+### Project
+- [[프로젝트 수행 및 완성|Project Execution & Completion]]
+
 ### Home
 - [[홈|Home]]
 
