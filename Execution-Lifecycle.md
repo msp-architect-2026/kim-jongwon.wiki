@@ -9,7 +9,7 @@
 
 ## 1. Run State Machine
 
-상태 전이는 **단방향(forward-only)**이다. 이전 상태로 되돌릴 수 없다.
+상태 전이는 단방향(forward-only)이다. 이전 상태로 되돌릴 수 없다.
 
 ```
 PENDING ──→ RUNNING ──→ SUCCEEDED
