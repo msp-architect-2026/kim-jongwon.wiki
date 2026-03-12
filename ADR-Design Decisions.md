@@ -45,18 +45,18 @@ Celery 대신 Kubernetes Job을 사용하기로 결정했다.
 
 | 대안 | 장점 | 불채택 이유 |
 |---|---|---|
-| **정규화 테이블 (trades, equity_points 별도)** | SQL 집계 쿼리 가능, 인덱싱 유연 | 수천 행의 equity point를 매번 JOIN → write/read 성능 저하, 스키마 복잡도 증가 |
-| **파일 기반 저장 (S3/NFS)** | 대용량 데이터 저장 용이 | Stateless 원칙 위반, 네트워크 의존성, 트랜잭션 보장 불가 |
+| **정규화 테이블 (trades, equity_points 별도)** | SQL 집계 쿼리 가능, 인덱싱 유연 | 이 프로젝트의 primary access pattern은 `run_id` 단건 조회이다. 정규화된 자식 테이블(equity_points, trades)을 도입하면 스키마 및 쿼리 복잡도가 증가하지만, 단건 조회 중심 워크로드에서는 그에 비례하는 이점을 얻기 어렵다. |
+| **파일/오브젝트 스토리지 (S3/NFS)** | 대용량 데이터 저장 용이 | MySQL을 단일 진실 공급원으로 유지하는 설계에 별도 저장 경로가 추가되어, 데이터 일관성 관리와 운영 복잡도가 불필요하게 증가한다. 이 프로젝트 규모에서는 JSON 컬럼으로 충분하다. |
 
 ### Reasons
-- `run_id` 단건 조회 패턴 (primary access pattern)
-- JOIN 비용 제거
+- `run_id` 단건 조회 패턴 (primary access pattern) — 복잡한 JOIN이 불필요
+- 단일 테이블에 실행 단위로 저장하여 MySQL = Source of Truth 모델을 단순하게 유지
 - Append-only batch workload에 적합
 - 스키마 변경 시 additive-only 정책과 호환
 
 ### Trade-offs
 - 복잡한 집계 쿼리(조건부 필터링, 크로스 실행 비교)에는 부적합
-- JSON 내부 필드에 대한 인덱싱이 제한적
+- JSON 내부 필드 인덱싱은 가능하지만, 추가 generated column 설계가 필요하다.
 
 > 데이터 모델 상세 → [[ERD-Data Model]]
 
@@ -189,14 +189,14 @@ Production은 MySQL 8.0 (K8s StatefulSet). 로컬 개발은 SQLite (Strategy pre
 
 | 대안 | 장점 | 불채택 이유 |
 |---|---|---|
-| **PostgreSQL** | 고급 JSON 연산(jsonb), 풍부한 인덱싱 | 이 프로젝트의 access pattern은 run_id 단건 조회 중심이므로 PG의 고급 JSON 기능이 불필요. MySQL 8.0의 JSON type으로 충분. |
+| **PostgreSQL** | 고급 JSON 연산(jsonb), 풍부한 인덱싱, 풍부한 확장 생태계 | PostgreSQL은 기술적으로 우수한 선택이지만, 이 프로젝트의 access pattern(`run_id` 단건 조회, append-only)에서는 MySQL 8.0의 JSON type으로 충분하다. 로컬 K8s 환경 + 강의 과제 맥락에서 익숙한 MySQL을 선택하여 의사결정 오버헤드를 줄였다. |
 | **SQLite (production)** | 운영 복잡도 제로, 서버리스 | 다중 Pod 동시 쓰기 불가 (file lock), WAL 모드에서도 K8s 환경 부적합, PVC 공유 문제 |
 | **Cloud Managed DB (RDS/Cloud SQL)** | 운영 부담 제로, 자동 백업/스케일링 | 로컬 K8s 환경(minikube/kind) 기반 프로젝트에서 외부 의존성 추가, 비용 발생 |
 
 ### Reasons
-- MySQL 8.0은 JSON 컬럼을 네이티브 지원
+- MySQL 8.0은 JSON 컬럼을 네이티브 지원하며, 이 프로젝트의 워크로드에 충분
 - StatefulSet + PVC로 데이터 영속성 보장
-- `DATABASE_URL` 환경변수만 교체하면 SQLite → MySQL 전환 완료 (코드 변경 없음)
+- 애플리케이션이 `DATABASE_URL` 환경변수 기반으로 설계되어 SQLite → MySQL 전환이 대규모 코드 변경 없이 가능 (단, DDL 문법, JSON 함수, 트랜잭션 동작 등 엔진별 차이에는 주의 필요)
 - 강의 과제 + 포트폴리오 목적에 부합하는 self-hosted 선택
 
 ### Trade-offs
@@ -205,7 +205,7 @@ Production은 MySQL 8.0 (K8s StatefulSet). 로컬 개발은 SQLite (Strategy pre
 - 로컬 개발과 production DB 엔진이 다르므로 ORM 호환성에 주의 필요
 
 > 데이터 모델 → [[ERD-Data Model]]
-> 로컬 SQLite 제약 → [[Design Principles]] (Principle 5)
+> MySQL = Source of Truth 원칙 → [[Design Principles]]
 
 ---
 
@@ -221,14 +221,14 @@ Raw YAML 파일을 `k8s/` 디렉터리에 직접 배치하고, Argo CD가 이를
 
 | 대안 | 장점 | 불채택 이유 |
 |---|---|---|
-| **Helm** | 템플릿 변수, 릴리스 관리, 커뮤니티 차트 재사용 | MVP 규모(매니페스트 8개)에서 `values.yaml` + Go template 추상화 비용이 이점을 초과. Helm의 릴리스 상태 관리가 GitOps(Argo CD)와 중복. |
-| **Kustomize** | 패치 기반 환경 분기, kubectl 내장 | 현재 단일 환경(stock-backtest namespace)만 운영. 환경 분기 필요성이 없으므로 overlay 구조가 불필요한 복잡도. |
+| **Helm** | 템플릿 변수, 릴리스 관리, 커뮤니티 차트 재사용 | 이 프로젝트의 MVP / 포트폴리오 규모에서는 `values.yaml` + Go template의 추상화 비용이 이점을 초과했다. Helm의 릴리스 상태 관리는 Argo CD의 선언형 sync와 역할이 겹치는 부분이 있어, 이 규모에서는 raw YAML이 더 단순했다. |
+| **Kustomize** | 패치 기반 환경 분기, kubectl 내장 | 현재 단일 환경(stock-backtest namespace)만 운영하고 있어, overlay 기반 환경 분기의 필요성이 아직 발생하지 않았다. 멀티 환경이 필요해지면 재검토할 수 있다. |
 
 ### Reasons
 - **투명성:** YAML 파일을 열면 클러스터에 적용되는 내용이 그대로 보인다. 템플릿 렌더링 없이 리뷰 가능.
 - **학습 용이성:** 포트폴리오 프로젝트로서 K8s 기본 개념(Deployment, StatefulSet, RBAC)을 명시적으로 보여준다.
 - **GitOps 단순성:** Argo CD가 `k8s/` 디렉터리를 직접 감시. Helm plugin이나 Kustomize 빌드 단계가 불필요.
-- **규모 적합성:** 매니페스트 8개 수준에서 도구 도입의 ROI가 낮다.
+- **규모 적합성:** 현재 `k8s/` 디렉터리의 매니페스트 수가 소규모이므로, 도구 도입의 ROI가 낮다.
 
 ### Trade-offs
 - 환경별 분기(dev/staging/prod)가 필요해지면 YAML 중복이 발생한다.

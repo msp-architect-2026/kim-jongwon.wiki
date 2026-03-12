@@ -8,6 +8,7 @@
 - [[범위 및 비목표|Scope & Non-Goals]]
 
 ### Architecture
+- [[최종 아키텍처|Final Architecture]]
 - [[인프라 아키텍처|Infra Architecture]]
 - [[애플리케이션 아키텍처|App Architecture]]
 

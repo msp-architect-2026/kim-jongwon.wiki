@@ -78,6 +78,7 @@ flowchart TB
 ## Wiki Navigation
 
 ### Architecture
+- [[Final Architecture]] — 통합 아키텍처 개요, 전체 시스템 조감도
 - [[Infra Architecture]] — K8s 토폴로지, 계층 구조, 보안/스케일링
 - [[App Architecture]] — Web↔Worker 책임 경계, JobLauncher, Adapter Layer
 
