@@ -53,7 +53,7 @@ Kubernetes Job 기반 비동기 아키텍처 + GitOps로 모더니제이션한 �
 
 ---
 
-## Start Here
+## Core Documents
 
 | 문서 | 내용 |
 |---|---|
