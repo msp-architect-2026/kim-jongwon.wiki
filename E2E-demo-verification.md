@@ -481,3 +481,11 @@ kubectl exec -n $NAMESPACE $MYSQL_POD -- \
 - [[Reproducibility]] — 재현성 식별자, 데이터 공급 전략
 - [[ERD-Data Model]] — `backtest_results` 테이블 스키마
 - [[API-Endpoints & Schemas]] — Endpoint 목록, Request/Response 스키마
+
+---
+
+### Navigation
+
+| ← Previous | Archive | Next → |
+|------------|---------|--------|
+| [[Runbook-Troubleshooting]] | [[Home]] | [[Home]] |

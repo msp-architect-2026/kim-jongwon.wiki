@@ -160,3 +160,11 @@ flowchart LR
 - [[Observability]] — Prometheus 메트릭, Grafana 대시보드
 - [[CI_CD_GitOps]] — 배포 파이프라인 상세
 - [[Execution Lifecycle]] — 실행 흐름 및 상태 머신
+
+---
+
+### Navigation
+
+| ← Previous | Archive | Next → |
+|------------|---------|--------|
+| [[Final Architecture]] | [[Home]] | [[App Architecture]] |

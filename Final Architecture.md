@@ -227,3 +227,11 @@ Argo CD (CD): k8s/ 디렉터리 감시 → auto-sync → Rolling Update
 | [[Reproducibility]] | 재현성 식별자, 데이터 공급 전략, 저장 경계 |
 | [[Design Principles]] | 8가지 아키텍처 원칙 |
 | [[ADR-Design Decisions]] | 8개 ADR (K8s Job, JSON, Stateless, API, Image Tags 등) |
+
+---
+
+### Navigation
+
+| ← Previous | Archive | Next → |
+|------------|---------|--------|
+| [[ADR-Design Decisions]] | [[Home]] | [[Infra Architecture]] |

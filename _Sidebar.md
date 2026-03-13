@@ -1,7 +1,12 @@
-## Wiki Navigation
+# Kubernetes-based Stock Backtesting Platform Wiki
 
-### Project
+### Start Here
 - [[프로젝트 수행 및 완성|Project Execution & Completion]]
+- [[최종 아키텍처|Final Architecture]]
+- [[배포 & 셋업 가이드|Deployment-and-Setup-Guide]]
+- [[E2E 데모 검증|E2E-demo-verification]]
+
+---
 
 ### Home
 - [[홈|Home]]

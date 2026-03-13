@@ -245,3 +245,11 @@ Raw YAML 파일을 `k8s/` 디렉터리에 직접 배치하고, Argo CD가 이를
 - [[Design Principles]] — 각 ADR의 근거가 되는 원칙
 - [[Infra Architecture]] — 인프라 trade-off 요약
 - [[Scope & Non-Goals]] — 의도적 제외 항목과 근거
+
+---
+
+### Navigation
+
+| ← Previous | Archive | Next → |
+|------------|---------|--------|
+| [[Design Principles]] | [[Home]] | [[Final Architecture]] |

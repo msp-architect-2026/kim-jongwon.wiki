@@ -389,3 +389,11 @@ CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "1", "app:app"]
 - [[Runbook-Troubleshooting]] — 증상 기반 장애 대응, SLO 정의
 - [[E2E-demo-verification]] — Rule 8 준수 검증 기록
 - [[Deployment-and-Setup-Guide]] — 환경 구축 절차
+
+---
+
+### Navigation
+
+| ← Previous | Archive | Next → |
+|------------|---------|--------|
+| [[CI_CD_GitOps]] | [[Home]] | [[Deployment-and-Setup-Guide]] |

@@ -215,3 +215,11 @@ WHERE a.run_id = '<run_id_1>' AND b.run_id = '<run_id_2>';
 - [[Runbook-Troubleshooting]] — 장애 추적 절차
 - [[Glossary]] — data_hash, image_tag 등 용어 정의
 - [[ERD-Data Model]] — 저장 컬럼 스키마
+
+---
+
+### Navigation
+
+| ← Previous | Archive | Next → |
+|------------|---------|--------|
+| [[ERD-Data Model]] | [[Home]] | [[CI_CD_GitOps]] |

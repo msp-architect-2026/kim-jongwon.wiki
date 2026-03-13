@@ -142,3 +142,11 @@ CI commit 단계를 제거하지만 Argo CD 확장 의존성이 추가되므로,
 - [[Testing Strategy]] — CI에서의 테스트 실행
 - [[ADR-Design Decisions]] — ADR-005 (Immutable Image Tags)
 - [[Observability]] — 배포 후 메트릭 검증, Grafana 대시보드
+
+---
+
+### Navigation
+
+| ← Previous | Archive | Next → |
+|------------|---------|--------|
+| [[Reproducibility]] | [[Home]] | [[Observability]] |

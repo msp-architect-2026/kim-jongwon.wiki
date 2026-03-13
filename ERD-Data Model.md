@@ -90,3 +90,11 @@ erDiagram
 - [[API-Endpoints & Schemas]] — Status Response에서 반환되는 필드
 - [[ADR-Design Decisions]] — ADR-002 (Why JSON Columns)
 - [[Glossary]] — canonical data, derived data 등 용어 정의
+
+---
+
+### Navigation
+
+| ← Previous | Archive | Next → |
+|------------|---------|--------|
+| [[Execution-Lifecycle]] | [[Home]] | [[Reproducibility]] |

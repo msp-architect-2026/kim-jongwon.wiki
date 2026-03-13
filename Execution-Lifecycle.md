@@ -188,3 +188,11 @@ logger.info(f"[run_id={run_id}] Backtest completed: return={total_return_pct:.2f
 - [[Runbook-Troubleshooting]] — 시나리오별 장애 대응 (orphaned PENDING 포함)
 - [[App Architecture]] — Web↔Worker 책임 경계, JobLauncher
 - [[Glossary]] — PENDING/RUNNING/SUCCEEDED/FAILED, user_error/system_error
+
+---
+
+### Navigation
+
+| ← Previous | Archive | Next → |
+|------------|---------|--------|
+| [[App Architecture]] | [[Home]] | [[ERD-Data Model]] |

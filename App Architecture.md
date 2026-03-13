@@ -170,3 +170,11 @@ graph TD
 - [[Infra Architecture]] — K8s 계층 구조
 - [[Glossary]] — Rule, Strategy Preset, Adapter 등 용어 정의
 - [[Testing Strategy]] — Adapter 테스트 범위
+
+---
+
+### Navigation
+
+| ← Previous | Archive | Next → |
+|------------|---------|--------|
+| [[Infra Architecture]] | [[Home]] | [[Execution-Lifecycle]] |

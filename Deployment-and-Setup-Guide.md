@@ -116,3 +116,11 @@ kubectl exec -n stock-backtest "$MYSQL_POD" -- \
 - [[트러블슈팅 런북|Runbook-Troubleshooting]] — 장애 대응 런북
 - [[CI/CD & GitOps|CI_CD_GitOps]] — 배포 파이프라인
 - [[보안 모델|Security Model]] — Secret 관리 원칙
+
+---
+
+### Navigation
+
+| ← Previous | Archive | Next → |
+|------------|---------|--------|
+| [[Observability]] | [[Home]] | [[Runbook-Troubleshooting]] |

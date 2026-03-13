@@ -114,3 +114,11 @@
 - [[Scope & Non-Goals]] — 의도적 제외 항목과 trade-off
 - [[Security Model]] — 보안 관련 설계 결정 통합
 - [[Glossary]] — 용어 정의
+
+---
+
+### Navigation
+
+| ← Previous | Archive | Next → |
+|------------|---------|--------|
+| [[Home]] | [[Home]] | [[ADR-Design Decisions]] |
