@@ -9,11 +9,12 @@ Kubernetes Job 기반 비동기 아키텍처 + GitOps로 모더니제이션한 �
 
 이 Wiki는 다음 순서로 읽는 것을 권장합니다.
 
-1️⃣ [[프로젝트 수행 및 완성|Project Execution & Completion]] — 프로젝트 요약 및 수행 결과
-2️⃣ [[최종 아키텍처|Final Architecture]] — 시스템 전체 아키텍처 개요
-3️⃣ [[설계 원칙|Design Principles]] — 핵심 설계 철학
+1️⃣ [[프로젝트 수행 및 완성|Project Execution & Completion]] — 프로젝트 요약 및 수행 결과<br>
+2️⃣ [[최종 아키텍처|Final Architecture]] — 시스템 전체 아키텍처 개요<br>
+3️⃣ [[설계 원칙|Design Principles]] — 핵심 설계 철학<br>
 
-> 이후 각 문서 하단의 **Navigation**을 따라가시면 상세 구현 문서를 순서대로 읽으실 수 있습니다.
+> 이후 **[[Design Principles]] 문서부터 하단의 Navigation 링크**를 따라가시면
+> 상세 구현 문서를 순서대로 읽으실 수 있습니다.
 
 ---
 
