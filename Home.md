@@ -13,7 +13,7 @@ Kubernetes Job 기반 비동기 아키텍처 + GitOps로 모더니제이션한 �
 2️⃣ [[최종 아키텍처|Final Architecture]] — 시스템 전체 아키텍처 개요<br>
 3️⃣ [[설계 원칙|Design Principles]] — 핵심 설계 철학<br>
 
-> 이후 **[[Design Principles]] 문서부터 하단의 Navigation 링크**를 따라가시면
+> 이후 **[[3번 설계 원칙|Design Principles]] 문서부터 하단의 Navigation 링크**를 따라가시면
 > 상세 구현 문서를 순서대로 읽으실 수 있습니다.
 
 ---
