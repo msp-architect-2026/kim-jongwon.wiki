@@ -49,7 +49,7 @@ gh pr create --title "chore(rollback): revert to ${PREV_SHA}" \
   --base main --head "rollback/${PREV_SHA}"
 # GitHub에서 PR merge (또는 gh pr merge <PR번호> --merge)
 
-# ⚠️  merge 후 CI가 promote PR을 자동 생성한다 — 무시하거나 닫을 것 (섹션 4-C 참조)
+# 주의: merge 후 CI가 promote PR을 자동 생성한다 — 무시하거나 닫을 것 (섹션 4-C 참조)
 
 # 5. Argo CD sync 확인 (kubectl만으로 가능, argocd CLI 불필요)
 kubectl get application stock-backtest -n argocd \
@@ -261,7 +261,7 @@ sed -i "/name: WORKER_IMAGE/{n; s|value: \".*\"|value: \"${IMAGE}\"|}" \
   k8s/web-deployment.yaml
 ```
 
-> **⚠️ MUST DO:** sed 실행 후 반드시 `git diff`로 의도한 라인(WORKER_IMAGE 등)만 정확히 수정되었는지 눈으로 확인하세요.
+> **MUST DO:** sed 실행 후 반드시 `git diff`로 의도한 라인(WORKER_IMAGE 등)만 정확히 수정되었는지 눈으로 확인하세요.
 
 #### Step 4: 변경 확인 + 커밋
 

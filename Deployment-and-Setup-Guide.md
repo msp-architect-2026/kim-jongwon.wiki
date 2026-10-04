@@ -86,7 +86,7 @@ rg -n "db\.create_all\(" app.py
 
 ### DDL 주입 절차
 
-> ⚠️ 주의: 반드시 프로젝트 루트 디렉터리에서 실행해야 하며, `sql/backtest_results.sql` 파일이 존재해야 합니다.
+> 주의: 반드시 프로젝트 루트 디렉터리에서 실행해야 하며, `sql/backtest_results.sql` 파일이 존재해야 합니다.
 
 ```bash
 # Step 1. MySQL Pod 이름 확인
